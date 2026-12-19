@@ -1,0 +1,1 @@
+# 26_2-Detec-o_de_Fracionamento_de_Despesas_em_Compras_P-blicas_utilizando_Grafos_Sem-nticos
