@@ -1,0 +1,2706 @@
+
+\documentclass[12pt,a4paper]{article}
+
+% ---------------------------------------------------------
+% Compatibilidade com pdfLaTeX
+% ---------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[portuguese]{babel}
+\usepackage{microtype}
+\emergencystretch=2em
+
+% ---------------------------------------------------------
+% Matemática, algoritmos e código
+% ---------------------------------------------------------
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+
+% ---------------------------------------------------------
+% Layout
+% ---------------------------------------------------------
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{xparse}
+
+% Ambientes leves para os pseudocódigos, sem dependência de pacotes
+% adicionais além de float e enumitem.
+\newfloat{algorithm}{htbp}{loa}
+\floatname{algorithm}{Algoritmo}
+\newenvironment{algorithmic}[1][]{\begin{enumerate}[leftmargin=28pt]}{\end{enumerate}}
+\newcommand{\Require}[1]{\item[\textbf{Entrada:}] #1}
+\newcommand{\State}{\item }
+\newcommand{\ForAll}[1]{\item \textbf{Para cada} #1:}
+\newcommand{\If}[1]{\item \textbf{Se} #1:}
+\newcommand{\EndIf}{\item[] \textbf{Fim se.}}
+\newcommand{\EndFor}{\item[] \textbf{Fim para.}}
+
+% ---------------------------------------------------------
+% TikZ
+% ---------------------------------------------------------
+\usepackage{tikz}
+\usetikzlibrary{fit,positioning,arrows.meta,calc}
+\pgfdeclarelayer{background}
+\pgfsetlayers{background,main}
+
+% ---------------------------------------------------------
+% Cores e caixas
+% ---------------------------------------------------------
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{techblue}{HTML}{004C99}
+\definecolor{techlight}{HTML}{E6F0FA}
+\definecolor{techgray}{HTML}{444444}
+\definecolor{techaccent}{HTML}{0099CC}
+\definecolor{lightgray}{HTML}{F4F6F8}
+\definecolor{softyellow}{HTML}{FFF8E1}
+\definecolor{codegreen}{HTML}{2E7D32}
+\definecolor{codepurple}{HTML}{6A1B9A}
+
+\newtcolorbox{infobox}{
+  colback=techlight,
+  colframe=techblue,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+}
+
+\newtcolorbox{warningbox}{
+  colback=softyellow,
+  colframe=techgray,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+}
+
+\newtcolorbox{designbox}{
+  colback=lightgray,
+  colframe=techaccent,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+}
+
+% ---------------------------------------------------------
+% Links
+% ---------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=techblue,
+    urlcolor=techblue,
+    citecolor=techblue
+}
+
+% ---------------------------------------------------------
+% Listagens
+% ---------------------------------------------------------
+\lstdefinestyle{sqlstyle}{
+  language=SQL,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{techblue}\bfseries,
+  commentstyle=\color{codegreen},
+  stringstyle=\color{codepurple},
+  numbers=left,
+  numberstyle=\tiny\color{techgray},
+  stepnumber=1,
+  numbersep=8pt,
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{techgray},
+  backgroundcolor=\color{lightgray},
+  tabsize=2,
+  columns=fullflexible
+}
+
+\lstdefinestyle{bashstyle}{
+  language=bash,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{techblue}\bfseries,
+  commentstyle=\color{codegreen},
+  stringstyle=\color{codepurple},
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{techgray},
+  backgroundcolor=\color{lightgray},
+  tabsize=2,
+  columns=fullflexible
+}
+
+% ---------------------------------------------------------
+% Metadados
+% ---------------------------------------------------------
+\setlength{\parskip}{8pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=18pt}
+\setlist[enumerate]{leftmargin=22pt}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% =========================================================
+% CAPA
+% =========================================================
+\begin{titlepage}
+    \centering
+
+    \vspace*{1.4cm}
+
+    {\Huge\bfseries\color{techblue} NEMESIS}\\[12pt]
+
+    {\Large\bfseries\color{techaccent}
+    Notas de EMPenho com Estratégia Semântica e Inteligência de Sistemas}\\[18pt]
+
+    {\Large\bfseries Documentação Técnica Unificada}\\[8pt]
+
+    {\large Arquitetura lógica, infraestrutura semântica, algoritmos e modelo de persistência}\\[22pt]
+
+    \vfill
+
+    \begin{infobox}
+    \centering
+    \textbf{Instituição responsável}\\
+    Centro Federal de Educação Tecnológica Celso Suckow da Fonseca -- Cefet/RJ
+
+    \medskip
+    \textbf{Parceiro institucional}\\
+    Tribunal de Contas do Estado do Rio de Janeiro -- TCE-RJ
+
+    \medskip
+    \textbf{Versão do documento}\\
+    1.4 -- Setembro de 2026
+    \end{infobox}
+
+    \vfill
+
+    {\large Rio de Janeiro}\\
+    {\large 2026}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% =========================================================
+\section{Introdução}
+% =========================================================
+
+Este documento apresenta a arquitetura e o desenho computacional da plataforma NEMESIS, com ênfase nos componentes internos que sustentam a análise semântica de notas de empenho.
+
+Esta versão unifica a documentação técnica geral com a descrição complementar
+da arquitetura lógica, consolidando responsabilidades das camadas, fluxos
+analíticos, configuração e decisões de desempenho em uma única referência.
+
+O público-alvo desta documentação inclui:
+
+\begin{itemize}
+    \item arquitetos de software;
+    \item desenvolvedores;
+    \item administradores de banco de dados;
+    \item equipes responsáveis por implantação e manutenção;
+    \item auditores com atribuições de supervisão técnica;
+    \item pesquisadores interessados na reprodutibilidade dos métodos.
+\end{itemize}
+
+O NEMESIS é uma aplicação web voltada à busca semântica, à análise de possível fracionamento de despesas, à identificação de valores atípicos em grupos de referência e à avaliação de consistência descritiva.
+
+A plataforma foi concebida segundo os seguintes princípios:
+
+\begin{enumerate}
+    \item \textbf{modularidade}: separação clara entre interface, lógica analítica e persistência;
+    \item \textbf{escalabilidade}: operação sobre bases contendo milhões de registros;
+    \item \textbf{rastreabilidade}: resultados vinculados aos dados, parâmetros e versões dos modelos;
+    \item \textbf{reprodutibilidade}: persistência dos embeddings e configuração externa;
+    \item \textbf{interoperabilidade}: uso de APIs e tecnologias amplamente adotadas;
+    \item \textbf{supervisão humana}: ausência de decisões automáticas conclusivas;
+    \item \textbf{segurança}: autenticação, autorização e controle de acesso aos dados.
+\end{enumerate}
+
+\begin{infobox}
+\textbf{Escopo do documento}
+
+Esta edição descreve o comportamento do código distribuído com o documento.
+Afirmações identificadas como \textbf{Implementado} correspondem ao estado
+atual do sistema. Blocos de \textbf{Limitação conhecida} registram diferenças
+entre o comportamento atual e o desenho desejado. Itens de \textbf{Evolução
+planejada} ainda não devem ser considerados disponíveis. O histórico das
+alterações fica no arquivo \texttt{CHANGELOG.md}.
+
+Antes de uma implantação em produção, devem ser confirmados os parâmetros dos
+módulos, a estratégia de indexação vetorial, a política de retenção de logs e
+os controles institucionais de segurança.
+\end{infobox}
+
+% =========================================================
+\section{Visão Geral da Arquitetura}
+% =========================================================
+
+A arquitetura lógica do NEMESIS é dividida em três camadas principais:
+
+\begin{enumerate}
+    \item \textbf{Frontend}: aplicação web utilizada pelos usuários.
+    \item \textbf{Backend}: API, lógica de negócio e serviços de análise.
+    \item \textbf{Persistência}: PostgreSQL com extensão \texttt{pgvector}.
+\end{enumerate}
+
+Além dessas camadas, existem processos de apoio executados fora do fluxo interativo:
+
+\begin{itemize}
+    \item ingestão e atualização de dados;
+    \item geração de embeddings em lote;
+    \item construção de índices vetoriais;
+    \item pré-processamento dos grupos de fracionamento;
+    \item monitoramento, logs e cópias de segurança.
+\end{itemize}
+
+\subsection{Diagrama lógico}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=2.35cm,
+    every node/.style={font=\footnotesize, align=center},
+    layerbox/.style={
+        rectangle,
+        draw=black!70,
+        thick,
+        rounded corners=3pt,
+        minimum width=11.8cm,
+        inner sep=10pt
+    },
+    subbox/.style={
+        rectangle,
+        draw=black!70,
+        thick,
+        rounded corners=2pt,
+        minimum width=3.7cm,
+        minimum height=1.0cm,
+        fill=white
+    },
+    sidebox/.style={
+        rectangle,
+        draw=black!70,
+        thick,
+        rounded corners=2pt,
+        minimum width=3.4cm,
+        minimum height=1.0cm,
+        fill=gray!8
+    },
+    arrow/.style={->, thick, black!60}
+]
+
+\node[layerbox, fill=blue!6] (frontend) {
+\textbf{Frontend -- React + TypeScript}\\
+Navegação, filtros, tabelas, gráficos, autenticação e exploração de resultados
+};
+
+\node[below=of frontend] (backendanchor) {};
+\node[subbox, below left=1.25cm and 4.1cm of backendanchor] (api) {API REST\\FastAPI};
+\node[subbox, below=1.25cm of backendanchor] (semantic) {Serviços\\semânticos};
+\node[subbox, below right=1.25cm and 4.1cm of backendanchor] (rules) {Algoritmos\\analíticos};
+
+\begin{pgfonlayer}{background}
+\node[layerbox, fill=orange!6, fit=(backendanchor)(api)(semantic)(rules)] (backend) {};
+\end{pgfonlayer}
+\node at (backend.north) [yshift=-8pt] {\textbf{Backend -- Lógica de Negócio e Análise}};
+
+\node[layerbox, fill=green!6, below=of backend] (db) {
+\textbf{Persistência relacional -- PostgreSQL + pgvector}\\
+Empenhos, embeddings, usuários, permissões, metadados e visões materializadas
+};
+
+\node[sidebox, left=2.0cm of db] (files) {
+\textbf{Artefatos em arquivo}\\
+Parquets, GeoJSON, aliases e relatórios
+};
+
+\node[sidebox, right=2.0cm of backend] (batch) {
+\textbf{Processos em lote}\\
+Ingestão, embeddings, índices e pré-processamento
+};
+
+\node[sidebox, right=2.0cm of db] (ops) {
+\textbf{Operação}\\
+Logs, backup, monitoramento e configuração
+};
+
+\draw[arrow] (frontend) -- node[right]{HTTPS/REST} (backend);
+\draw[arrow] (backend) -- node[right]{SQL e consultas vetoriais} (db);
+\draw[arrow, dashed] (db) -- node[left]{Resultados e metadados} (backend);
+\draw[arrow, dashed] (backend) -- node[left]{JSON e visualizações} (frontend);
+\draw[arrow] (batch) -- (db);
+\draw[arrow] (batch) -- (files);
+\draw[arrow] (files) -- (backend);
+\draw[arrow] (ops) -- (db);
+\draw[arrow, dashed] (ops) -- (backend);
+
+\end{tikzpicture}
+}
+\caption{Arquitetura lógica da plataforma NEMESIS.}
+\label{fig:arquitetura}
+\end{figure}
+
+\subsection{Fluxo de atualização dos dados}
+
+A ordem operacional das dependências derivadas é:
+
+\begin{enumerate}
+    \item criar ou migrar o schema PostgreSQL e o schema RBAC;
+    \item carregar o Parquet de empenhos e reconstruir os catálogos de
+    preenchimento automático com \texttt{backend/load\_empenhos.py};
+    \item gerar os embeddings e associar a projeção tridimensional;
+    \item atualizar a view materializada usada pelos scripts auxiliares;
+    \item calcular as similaridades pareadas dos anos desejados;
+    \item gerar os grupos de fracionamento com a política escolhida;
+    \item validar a conciliação entre Parquet e
+    \texttt{clusters\_fracionamento};
+    \item preparar ou validar a malha e as correspondências municipais;
+    \item reiniciar ou invalidar caches dos serviços que consumam artefatos
+    substituídos.
+\end{enumerate}
+
+O carregador aceita \texttt{--input}, com padrão
+\texttt{data/tce\_large.parquet}, e lotes de 5.000 registros. Ele valida
+tabelas, colunas, constraints e sequence; remove duplicatas por
+\texttt{idempenho}; converte tipos; normaliza identificadores; cria as dimensões
+de municípios e jurisdicionados; resolve \texttt{id\_jurisdicionado}; e insere
+os empenhos em lotes com commits independentes.
+
+Sem \texttt{--upsert}, conflitos de \texttt{idempenho} são ignorados. Com a
+opção, todas as demais colunas são atualizadas. \texttt{--validate-only}
+verifica somente o schema, \texttt{--dry-run} prepara dados e dimensões sem
+gravar, e \texttt{--ensure-indexes} cria índices básicos. A opção
+\texttt{--truncate-empenhos} executa \texttt{TRUNCATE ... RESTART IDENTITY
+CASCADE} antes da carga e deve ser restrita a uma reconstrução deliberada da
+base.
+
+\begin{infobox}
+\textbf{Pipeline transacional}
+
+O comando \texttt{python -m pipeline run} isola carga, embeddings, distâncias,
+grupos e caches por \texttt{run\_id}, mantém uma trava global, valida banco e
+arquivos e ativa a geração aprovada. \texttt{pipeline resume} recupera etapas e
+unidades interrompidas após conferir entrada, arquivos auxiliares e revisão do
+código. Ativação e rollback trocam um único ponteiro transacional. A retenção é
+configurável, e \texttt{pipeline cleanup} preserva sempre a geração ativa e sua
+antecessora direta; a remoção exige a opção explícita \texttt{--execute}.
+\end{infobox}
+
+\subsection{Estados, checkpoints e retomada}
+
+Antes da primeira execução, a migração
+\path{sql/pipeline_runs.sql} cria as tabelas de controle do orquestrador. A
+migração é idempotente e não altera a geração consumida pela aplicação:
+
+\begin{lstlisting}[style=bashstyle]
+psql "$DATABASE_URL" -f sql/pipeline_runs.sql
+\end{lstlisting}
+
+Em uma instalação anterior, depois de validar e ativar uma geração versionada,
+os objetos analíticos de \texttt{public} devem ser removidos pela migração
+protegida:
+
+\begin{lstlisting}[style=bashstyle]
+psql "$DATABASE_URL" -f sql/drop_public_analytical_objects.sql
+\end{lstlisting}
+
+A migração recusa a operação sem uma geração ativa válida e preserva as tabelas
+de segurança e controle.
+
+Cada execução recebe um \texttt{run\_id}, um manifesto JSON e um esquema
+PostgreSQL no formato \texttt{pipeline\_<run\_id>}. O manifesto registra o
+SHA-256 e o tamanho da entrada, revisão e estado do Git, modelo de embeddings,
+arquivos auxiliares, anos e parâmetros analíticos. Os estados de uma execução
+são \texttt{pending}, \texttt{running}, \texttt{validated}, \texttt{active},
+\texttt{superseded}, \texttt{failed} e \texttt{rolled\_back}. Uma geração só
+pode assumir o estado \texttt{active} depois da validação.
+
+A carga e os embeddings dividem a entrada ordenada em intervalos determinísticos
+com chaves \texttt{rows:<início>:<fim>}. O tamanho desses intervalos é fixado no
+manifesto por \texttt{--load-batch-size}, cujo padrão é 5.000, e
+\texttt{--embedding-batch-size}, cujo padrão é 128. Cada unidade transita por
+\texttt{running}, \texttt{completed} ou \texttt{failed}. O commit dos dados
+ocorre antes do registro da conclusão. Na retomada, lotes concluídos são
+preservados e o lote interrompido é repetido de forma idempotente.
+
+As distâncias usam uma unidade por combinação de ano, ente, unidade e elemento;
+os grupos de fracionamento usam uma unidade por ano. Estados deixados como
+\texttt{running} por queda do processo são convertidos em falhas retomáveis. A
+consolidação territorial da variabilidade e a de sobrepreço também usam uma
+unidade por ano, executada depois dos embeddings e antes da validação. A
+retomada é recusada quando os hashes da entrada, projeções ou política mudaram,
+ou quando a revisão e o estado do código divergem do manifesto.
+
+\subsection{Comandos do orquestrador}
+
+Os comandos devem ser executados a partir de \texttt{backend}. O fluxo completo
+é:
+
+\begin{lstlisting}[style=bashstyle]
+python -m pipeline plan --input data/tce_large.parquet --anos 2020
+python -m pipeline run --input data/tce_large.parquet --anos 2020
+\end{lstlisting}
+
+\texttt{plan} apenas valida e exibe o plano. \texttt{run} cria a execução,
+processa todas as etapas, valida e ativa o resultado; \texttt{--no-activate}
+encerra no estado \texttt{validated}. Para operação etapa a etapa estão
+disponíveis \texttt{create}, \texttt{status}, \texttt{run-load},
+\texttt{run-embeddings}, \texttt{run-distances}, \texttt{run-groups},
+\path{run-variability-geography}, \path{run-overprice-geography},
+\path{benchmark-overprice}, \texttt{validate} e \texttt{activate}. Os comandos
+abaixo tratam recuperação e retenção:
+
+\begin{lstlisting}[style=bashstyle]
+python -m pipeline resume <run_id>
+python -m pipeline rollback [<run_id>]
+python -m pipeline cleanup --keep 2 --cache-max-age-days 90
+python -m pipeline cleanup --keep 2 --cache-max-age-days 90 --execute
+\end{lstlisting}
+
+\texttt{cleanup} apenas mostra o plano sem \texttt{--execute}. A geração ativa,
+sua antecessora direta e a quantidade adicional definida por \texttt{--keep}
+são preservadas. Entradas do cache compartilhado cujo último uso ultrapasse o
+prazo de \texttt{--cache-max-age-days} também aparecem no plano e só são
+removidas com \texttt{--execute}.
+
+% =========================================================
+\section{Camada de Apresentação}
+% =========================================================
+
+\subsection{Tecnologias}
+
+O frontend é implementado como uma \textit{Single Page Application} (SPA),
+utilizando React e TypeScript. Plotly apoia a renderização dos gráficos
+estatísticos, enquanto Three.js, por meio de \texttt{react-three-fiber}, é usado
+na exploração tridimensional das projeções de embeddings.
+
+A aplicação é responsável por:
+
+\begin{itemize}
+    \item autenticação do usuário;
+    \item seleção de filtros;
+    \item submissão das consultas;
+    \item apresentação de tabelas e gráficos;
+    \item navegação entre grupos e registros;
+    \item exibição de mensagens de erro e advertências;
+    \item controle de funcionalidades conforme o perfil do usuário.
+\end{itemize}
+
+O idioma inicial da interface é português. A escolha explícita entre português
+e inglês é preservada no armazenamento local do navegador e reutilizada nos
+acessos seguintes.
+
+Essas bibliotecas permitem combinar tabelas, gráficos interativos, mapas e
+projeções tridimensionais no fluxo de investigação. Sua adoção e suas versões
+devem permanecer compatíveis com as políticas de segurança e manutenção do
+ambiente institucional.
+
+\subsection{Comunicação com o backend}
+
+Toda comunicação ocorre por endpoints REST. O frontend não acessa diretamente o banco de dados.
+
+A URL da API deve ser externalizada por variável de ambiente, por exemplo:
+
+\begin{lstlisting}[style=bashstyle]
+REACT_APP_API_BASE_URL=https://servidor.institucional/api
+PUBLIC_URL=/nemesis
+\end{lstlisting}
+
+\subsection{Requisitos de interface}
+
+A interface deve:
+
+\begin{itemize}
+    \item deixar clara a natureza indiciária dos resultados;
+    \item permitir a inspeção dos registros que originaram uma sinalização;
+    \item apresentar parâmetros e filtros utilizados;
+    \item evitar linguagem conclusiva sobre irregularidades;
+    \item garantir acessibilidade e legibilidade;
+    \item registrar erros sem expor credenciais ou detalhes sensíveis.
+\end{itemize}
+
+% =========================================================
+\section{Camada de Serviços e Backend}
+% =========================================================
+
+O backend é implementado em Python, utilizando FastAPI para exposição dos
+serviços. Na composição local por contêineres, a API é publicada internamente
+na porta 8000; a exposição externa deve ocorrer por proxy reverso e HTTPS.
+
+\subsection{Responsabilidades}
+
+\begin{itemize}
+    \item validar parâmetros das requisições;
+    \item aplicar regras de autorização;
+    \item gerar embedding de consultas textuais;
+    \item executar busca vetorial;
+    \item combinar filtros estruturados e semânticos;
+    \item calcular estatísticas;
+    \item recuperar grupos de fracionamento;
+    \item produzir respostas em formato JSON;
+    \item registrar eventos relevantes para auditoria.
+\end{itemize}
+
+\subsection{Endpoints implementados}
+
+A tabela apresenta as rotas registradas pela aplicação e a permissão exigida
+pelas dependências dos respectivos endpoints. O login é público; as demais
+rotas de autenticação validam a sessão opaca recebida por cookie.
+
+\begingroup
+\small
+\begin{longtable}{p{0.35\textwidth}p{0.13\textwidth}p{0.24\textwidth}p{0.17\textwidth}}
+\toprule
+\textbf{Endpoint} & \textbf{Método} & \textbf{Finalidade} & \textbf{Permissão} \\
+\midrule
+\texttt{/auth/login} & POST & Autenticação, criação da sessão e emissão do cookie. & Pública \\
+\addlinespace
+\texttt{/auth/me} & GET & Identidade e permissões do usuário autenticado. & Sessão válida \\
+\addlinespace
+\texttt{/auth/csrf} & GET & Rotação do token CSRF vinculado à sessão. & Sessão por cookie \\
+\addlinespace
+\texttt{/auth/logout} & POST & Revogação da sessão corrente. & Sessão válida e CSRF \\
+\addlinespace
+\path{/admin/users} & GET/POST & Consulta e criação de usuários. & \path{admin.manage} \\
+\addlinespace
+\path{/admin/users/{user_id}} & PUT & Ativação, desativação ou troca de senha. & \path{admin.manage} \\
+\addlinespace
+\path{/admin/users/{user_id}/roles} & PUT & Substituição dos papéis de um usuário. & \path{admin.manage} \\
+\addlinespace
+\path{/admin/roles} e \path{/admin/permissions} & GET & Catálogo de papéis e permissões. & \path{admin.manage} \\
+\addlinespace
+\path{/admin/audit-events} & GET & Trilha paginada das alterações administrativas. & \path{admin.audit.read} \\
+\addlinespace
+\path{/admin/usage/overview} & GET & Resumo de acessos, usuários e funcionalidades. & \path{admin.usage.read} \\
+\addlinespace
+\path{/admin/usage/events} & GET & Eventos funcionais paginados e filtráveis. & \path{admin.usage.read} \\
+\addlinespace
+\path{/admin/usage/catalog} & GET & Catálogo de funcionalidades monitoradas. & \path{admin.usage.read} \\
+\addlinespace
+\texttt{/api/consulta\_vs} & POST & Consulta semântica e filtros estruturados. & \path{consulta.read} \\
+\addlinespace
+\texttt{/api/empenhos-3d} & POST & Projeções tridimensionais. & \path{consulta.read} \\
+\addlinespace
+\texttt{/api/auto-filling} & POST & Sugestões para filtros. & \path{consulta.read} \\
+\addlinespace
+\texttt{/api/fracionamentos} & POST & Grupos de possível fracionamento. & \path{fracionamento.read} \\
+\addlinespace
+\path{/api/empenhos/{idempenho}} & GET & Detalhamento de um empenho. & \path{fracionamento.read} \\
+\addlinespace
+\texttt{/api/sobrepreco} & GET & Grupo de referência e estatísticas. & \path{sobrepreco.read} \\
+\addlinespace
+\path{/api/sobrepreco/geografia} & GET & Consolidado territorial das sinalizações de sobrepreço. & \path{sobrepreco.read} \\
+\addlinespace
+\path{/api/sobrepreco/geografia/municipios/{codigo_ibge}/sinalizacoes} & GET & Empenhos sinalizados de um município. & \path{sobrepreco.read} \\
+\addlinespace
+\path{/api/variabilidade-semantica} & GET & Indicadores de variabilidade. & \path{variabilidade.read} \\
+\addlinespace
+\path{/api/variabilidade-semantica/empenhos} & GET & Empenhos de um grupo de variabilidade. & \path{variabilidade.read} \\
+\addlinespace
+\path{/api/variabilidade-semantica/geografia} & GET & Consolidado territorial da variabilidade. & \path{variabilidade.read} \\
+\addlinespace
+\path{/api/variabilidade-semantica/geografia/municipios/{codigo_ibge}/grupos} & GET & Grupos de variabilidade de um município. & \path{variabilidade.read} \\
+\addlinespace
+\path{/api/indicadores-geograficos} & GET & Indicadores agregados por município. & \path{fracionamento.read} \\
+\addlinespace
+\path{/api/indicadores-geograficos/metadata} & GET & Metadados, métricas e filtros. & \path{fracionamento.read} \\
+\addlinespace
+\path{/api/indicadores-geograficos/malha} & GET & Malha municipal simplificada. & \path{fracionamento.read} \\
+\addlinespace
+\path{/api/indicadores-geograficos/municipios/{codigo_ibge}/grupos} & GET & Grupos de um município. & \path{fracionamento.read} \\
+\addlinespace
+\path{/api/indicadores-geograficos/municipios/{codigo_ibge}/serie} & GET & Série anual de um município. & \path{fracionamento.read} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Contratos de requisição e resposta}
+
+Os corpos JSON e parâmetros principais são:
+
+\begin{longtable}{p{0.30\textwidth}p{0.31\textwidth}p{0.29\textwidth}}
+\toprule
+\textbf{Operação} & \textbf{Entrada principal} & \textbf{Resposta} \\
+\midrule
+Login & \texttt{username}, \texttt{password} & Cookie de sessão, \texttt{csrf\_token} e expiração \\
+Consulta semântica & \texttt{ente}, \texttt{unidade}, \texttt{elementoDespesa}, \texttt{credor}, \texttt{historico} & Lista com documento, metadados e pontuação no campo legado \texttt{distance} \\
+Projeção 3D & \texttt{ente}, \texttt{unidade}, \texttt{elemdespesatce}, \texttt{limit}, \texttt{offset} & Pontos e metadados de paginação \\
+Preenchimento & \texttt{consulta}, \texttt{tipo}, \texttt{unidade} & Catálogo de unidades ou cinco sugestões \\
+Fracionamentos & \texttt{idunid}, \texttt{cluster\_id}, \texttt{ano} & Resumos de grupos ou linhas do grupo \\
+Sobrepreço & Query: \texttt{ano}, \texttt{descricao}, \texttt{max\_dist}, \texttt{limite}, \texttt{lang}, \texttt{min\_amostra}, \texttt{multiplicador\_iqr} & Resumos bruto e filtrado, suficiência estatística, empenhos e estado do filtro LLM \\
+Variabilidade & Query: agrupamento, limites de amostra, paginação e filtros & Grupos ordenados ou empenhos detalhados \\
+Geografia & Query: ano, métrica, filtros e período, conforme a operação & Metadados, GeoJSON, municípios, grupos ou série \\
+\bottomrule
+\end{longtable}
+
+Exemplo de autenticação, rotação do token CSRF e chamada protegida:
+
+\begin{lstlisting}[style=bashstyle]
+curl -c cookies.txt -X POST http://localhost:8000/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"usuario","password":"senha"}'
+
+curl -b cookies.txt http://localhost:8000/auth/me
+
+curl -b cookies.txt http://localhost:8000/auth/csrf
+
+curl -b cookies.txt -X POST http://localhost:8000/auth/logout \
+  -H 'Origin: http://localhost:8080' \
+  -H 'X-CSRF-Token: <csrf_token>'
+\end{lstlisting}
+
+O FastAPI responde normalmente com HTTP 422 quando o corpo, o tipo ou os
+limites declarados não são válidos. As dependências de autenticação usam 401
+para credencial ausente ou inválida e 403 para usuário inativo, permissão
+insuficiente, origem não autorizada ou CSRF inválido. O login usa 429 e o
+cabeçalho \texttt{Retry-After} durante um bloqueio temporário. Recursos
+ausentes, como empenho, município, malha ou Parquet,
+usam 404. A criação duplicada de usuário usa 409; requisições administrativas
+sem alteração ou combinações inválidas de parâmetros usam 400. Falhas não
+tratadas de banco, arquivos ou vetores podem resultar em HTTP 500.
+
+\subsection{Documentação OpenAPI e Swagger}
+
+\textbf{Implementado.} O FastAPI publica o contrato OpenAPI em
+\path{/api/openapi.json}, a interface Swagger UI em \path{/api/docs} e o ReDoc
+em \path{/api/redoc}. Na composição Docker, o Caddy expõe esses recursos,
+respectivamente, em \path{/nemesis/api/openapi.json},
+\path{/nemesis/api/docs} e \path{/nemesis/api/redoc}.
+
+O contrato agrupa as operações por módulo, descreve parâmetros e corpos a
+partir das assinaturas e dos modelos Pydantic, inclui exemplos dos principais
+corpos e registra respostas transversais de autenticação, autorização e
+indisponibilidade de geração analítica. Dois esquemas de segurança representam
+o cookie de sessão e o cabeçalho \texttt{X-CSRF-Token}. Operações de leitura
+protegidas exigem o cookie; operações que alteram estado exigem ambos.
+
+Uma fotografia determinística é mantida em
+\path{docs/api/openapi.json}. A partir de \texttt{backend}, o comando
+\texttt{python export\_openapi.py} atualiza o arquivo, enquanto
+\texttt{python export\_openapi.py --check} detecta divergência sem gravar. A
+versão é definida por \path{NEMESIS_API_VERSION}. No Compose,
+\path{ROOT_PATH=/nemesis} preserva os endereços externos gerados pelas
+interfaces interativas.
+
+\subsection{Carregamento do modelo}
+
+O backend carrega um \texttt{SentenceTransformer} no \textit{lifespan} do
+FastAPI e o mantém em \texttt{app.state.model}. No mesmo ciclo, cria uma única
+instância do engine SQLAlchemy e a publica em \texttt{app.state.engine}. A
+interface histórica também mantém \texttt{app.state.tokenizer}, mas seu valor
+é \texttt{None}: a tokenização é executada internamente pelo método
+\texttt{encode} do modelo.
+As rotas de consulta semântica, projeção e sobrepreço reutilizam a instância do
+estado da aplicação. A rota de sobrepreço injeta o modelo e o engine mantidos
+em \texttt{app.state} na função analítica, o que permite substituí-los de forma
+controlada em testes. As demais rotas obtêm o mesmo engine pelo acesso
+centralizado de \texttt{routes.db}.
+
+Isso evita:
+
+\begin{itemize}
+    \item recargas a cada requisição;
+    \item aumento de latência;
+    \item consumo excessivo de rede;
+    \item inconsistências de versão.
+\end{itemize}
+
+\begin{infobox}
+\textbf{Implementado}
+
+O módulo de sobrepreço não carrega uma segunda cópia do modelo nem cria outro
+pool de conexões. Ao encerrar a aplicação, o \textit{lifespan} descarta o pool
+e remove as referências ao modelo, ao tokenizer e ao engine. Se o carregamento
+do modelo falhar, o pool já criado também é descartado antes de propagar o
+erro de inicialização.
+\end{infobox}
+
+\begin{infobox}
+\textbf{Governança dos embeddings implementada}
+
+Cada geração registra, em uma linha singleton, nome e revisão imutável do
+modelo, hash do artefato local quando aplicável, framework, dimensionalidade,
+política versionada de normalização, origem e horários de registro e conclusão.
+A validação impede a ativação quando os metadados estão ausentes, incompletos
+ou divergem do manifesto. O modelo carregado pela aplicação também é fixado na
+mesma revisão usada pela geração.
+\end{infobox}
+
+% =========================================================
+\section{Infraestrutura Semântica}
+% =========================================================
+
+\subsection{Representação textual}
+
+O campo \texttt{historico} da tabela de empenhos é convertido em um vetor denso
+de dimensão 384. A configuração corrente do backend utiliza
+\path{sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}, modelo
+multilíngue compatível com textos em português.
+
+O processo em lote permite informar o modelo de embeddings na linha de comando.
+Sem o argumento \texttt{--model}, o nome é lido da chave
+\texttt{embedding\_model} de \texttt{backend/config.yaml}. O valor informado
+por \texttt{--model} tem precedência. A implementação exige vetores de 384
+dimensões; modelos com outra dimensão são rejeitados pelos consumidores.
+Qualquer substituição exige regenerar os vetores, as projeções reduzidas e os
+índices relacionados. O modelo usado na consulta interativa deve ser
+compatível com aquele que gerou os embeddings armazenados.
+
+\subsection{Geração dos embeddings}
+
+\begin{enumerate}
+    \item validação das tabelas, colunas, chave primária e dimensão vetorial;
+    \item obtenção de uma trava consultiva exclusiva para a execução;
+    \item validação da compatibilidade do modelo com o conjunto existente;
+    \item seleção, em ordem de \texttt{empenhos.id}, dos empenhos que ainda não
+    possuem linha em \texttt{empenho\_embeddings};
+    \item geração dos vetores em lotes fixos de 128 registros;
+    \item associação da projeção tridimensional externa;
+    \item persistência incremental no PostgreSQL;
+    \item registro do nome, revisão, hash quando aplicável, framework,
+    dimensão, normalização e origem na tabela
+    \texttt{embedding\_model\_metadata};
+    \item registro da data de conclusão somente depois de todos os lotes;
+    \item preenchimento de \texttt{id\_empenho} em registros legados.
+\end{enumerate}
+
+O comando principal é:
+
+\begin{lstlisting}[style=bashstyle]
+cd backend
+python generate_embeddings.py \
+  --schema pipeline_<run_id> \
+  --framework huggingface \
+  --model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 \
+  --model-revision e8f8c211226b894fcb81acc59f3b34ba3efd5f42 \
+  --reduced-embeds data/reduced_embeds.npy
+\end{lstlisting}
+
+\texttt{--framework} aceita \texttt{huggingface}, padrão, ou
+\texttt{mindspore}. No primeiro caso, \texttt{--model} aceita um identificador
+SentenceTransformers ou diretório local; quando omitido, usa o YAML. Modelos
+remotos exigem uma revisão em \texttt{--model-revision} ou na chave
+\texttt{embedding\_model\_revision} do YAML. Diretórios locais são
+identificados por um SHA-256 determinístico de seus arquivos. O modo
+MindSpore implementado usa GloVe de 100 dimensões, média dos primeiros 384
+tokens separados por espaço e repetição do vetor até 384 dimensões. Nesse modo,
+\texttt{--model} não é aceito.
+
+O arquivo indicado por \texttt{--reduced-embeds}, cujo padrão é
+\texttt{data/reduced\_embeds.npy}, deve ter forma $(N,3)$. O gerador tenta
+alinhá-lo por \texttt{id\_empenho - 1}; quando o arquivo não cobre o maior ID,
+usa alinhamento sequencial se ainda houver linhas suficientes. Se existem novos
+empenhos e o arquivo não tem cobertura, a geração é interrompida antes de
+gravar o lote.
+
+A trava consultiva PostgreSQL de chave \texttt{731902384} impede duas
+execuções simultâneas desta versão do gerador. Scripts antigos que não adotem a
+mesma trava não são bloqueados.
+
+Para uma base com vetores anteriores à tabela de metadados, a origem do legado
+é declarada por \texttt{--existing-model},
+\texttt{--existing-model-revision} e \texttt{--existing-framework}. A
+declaração deve coincidir com o modelo solicitado e só é aceita
+depois de validar a presença e a dimensão dos vetores. Uma identidade diferente
+exige outra base ou uma regeneração controlada; apagar apenas o metadado não é
+um procedimento de migração válido. Como a data original não é inferida, uma
+declaração legada permanece identificada como incompleta e não pode ativar uma
+nova geração do pipeline.
+
+A tabela de metadados mantém uma única identidade de modelo por geração. A
+identidade combina nome, revisão ou hash, framework, dimensão e a especificação
+JSON da normalização textual e vetorial. Históricos nulos são convertidos em
+texto vazio e os demais textos são convertidos para maiúsculas, sem alteração
+de Unicode ou espaços; os vetores não recebem normalização L2 adicional. A
+mesma função é usada nas consultas interativas. A data de conclusão permanece
+nula durante uma execução interrompida e é preenchida na retomada somente
+depois de todos os lotes. O conjunto exato de registros processados é
+rastreado pelo manifesto, pela entrada e pelos checkpoints da execução.
+
+\subsection{Diagnóstico do comprimento dos históricos}
+
+O script \texttt{backend/analisar\_tokens\_historicos.py} mede quantos
+históricos excederiam um ou mais limites do tokenizer sem gerar embeddings ou
+alterar o banco. A leitura usa cursor em lotes e uma transação
+\texttt{REPEATABLE READ, READ ONLY}. Cada empenho conta uma vez, inclusive
+quando o texto se repete; valores nulos e vazios são contabilizados
+separadamente.
+
+\begin{lstlisting}[style=bashstyle]
+cd backend
+python analisar_tokens_historicos.py \
+  --schema pipeline_<run_id> \
+  --limites-tokens 128 256 512 \
+  --output data/relatorios/tokens_historicos.json
+\end{lstlisting}
+
+Por padrão, o script usa o tokenizer do modelo configurado, todos os anos, lote
+de 1024 históricos e limite de 128 tokens. Também aceita \texttt{--model},
+\texttt{--model-revision}, \texttt{--anos}, \texttt{--batch-size}, \texttt{--prefix},
+\texttt{--lowercase} e \texttt{--local-files-only}. A medição inclui tokens
+especiais, não aplica padding nem truncamento e classifica como truncado apenas
+o histórico cujo comprimento é estritamente maior que o limite.
+
+O relatório JSON contém totais gerais e por ano, média, máximo, percentis
+50/90/95/99, percentuais sobre todos os históricos e sobre os não vazios, além
+do tokenizer e das opções da execução. Ele contém somente dados agregados, sem
+o conteúdo dos históricos.
+
+\subsection{Pré-cálculo das similaridades}
+
+O script \texttt{backend/generate\_distances.py} calcula a similaridade
+cosseno dos pares e persiste uma única orientação de cada par em
+\texttt{empenho\_distancias}. Os registros são separados por ano, ente,
+jurisdicionado e elemento da despesa. O comando exige ao menos um ano:
+
+\begin{lstlisting}[style=bashstyle]
+cd backend
+python generate_distances.py --schema pipeline_<run_id> \
+  --anos 2018 2019 2020 2021 \
+  --block-size 500 --batch-size 100000
+\end{lstlisting}
+
+Sem \texttt{--janela\_dias}, o script calcula a metade superior da matriz de
+similaridades em blocos de 500 linhas. Com a janela definida, ordena por data,
+ignora datas ausentes e calcula somente pares dentro do intervalo. As inserções
+ocorrem em lotes de 100 mil pares por padrão, com atualização em caso de
+conflito. \texttt{--limite\_grupo} amostra grupos grandes de forma
+determinística e destina-se a depuração.
+
+Antes do processamento, os identificadores numéricos de pares antigos são
+preenchidos, salvo com \texttt{--skip-backfill-ids}. Na execução avulsa, cada
+grupo solicitado é apagado e reconstruído. No pipeline transacional, a tabela
+\texttt{pipeline\_work\_units} registra explicitamente a conclusão por ano,
+ente, unidade e elemento. Uma retomada pula unidades concluídas e reconstrói
+somente a unidade interrompida, impedindo que um lote parcial seja confundido
+com um checkpoint válido.
+
+\subsection{Separação entre inferência e consulta}
+
+A geração dos embeddings históricos é executada em lote. Durante o uso interativo, somente o texto da consulta precisa ser convertido em embedding.
+
+Essa separação proporciona:
+
+\begin{itemize}
+    \item menor latência;
+    \item maior previsibilidade;
+    \item reprodutibilidade;
+    \item possibilidade de execução offline;
+    \item controle institucional sobre o modelo.
+\end{itemize}
+
+\subsection{Projeção tridimensional}
+
+Além do vetor semântico de 384 dimensões, a persistência pode armazenar uma
+projeção de três dimensões em \texttt{embedding\_reduced}. O endpoint
+\texttt{/api/empenhos-3d} recebe \texttt{ente}, \texttt{unidade} e
+\texttt{elemdespesatce}. Quando o elemento está vazio, calcula no PostgreSQL a
+média das projeções por elemento da despesa. Quando um elemento é informado,
+retorna os empenhos daquele recorte com histórico, credor, data e valor.
+
+Em ambos os modos, cada eixo é padronizado pela média e pelo desvio padrão
+populacional de todo o recorte. Essas estatísticas são calculadas no
+PostgreSQL; somente a página solicitada é transferida ao processo web. Assim,
+as coordenadas de um ponto permanecem estáveis entre páginas. Eixos com desvio
+padrão nulo recebem coordenada zero. No modo detalhado, as coordenadas são
+multiplicadas por 2 e a variância padronizada de cada eixo não degenerado, por
+10, antes de compor a resposta.
+
+O corpo aceita \texttt{limit}, com padrão 500 e intervalo de 1 a 1.000, e
+\texttt{offset}, com padrão zero. A resposta contém \texttt{items} e o bloco
+\texttt{pagination}, formado por \texttt{limit}, \texttt{offset},
+\texttt{total}, \texttt{has\_more} e \texttt{next\_offset}. Um recorte sem
+projeções retorna HTTP 200, lista vazia e total zero. A ordenação por elemento
+ou por \texttt{idempenho} torna as páginas determinísticas dentro da geração
+ativa, que é imutável.
+
+O frontend carrega páginas sob demanda e mantém no máximo 5.000 pontos na
+cena. Ao atingir esse limite, orienta o usuário a selecionar um elemento mais
+específico. O endpoint não gera a redução dimensional: ele consome os vetores
+de três dimensões associados pelo processo em lote. O arquivo de projeções não
+carrega atualmente metadados que comprovem o método ou o modelo que o originou.
+
+A proximidade na projeção 3D é exploratória. A redução dimensional perde
+informação e não deve substituir a distância calculada no espaço vetorial
+original nas decisões analíticas.
+
+\begin{infobox}
+\textbf{Paginação e recortes vazios implementados}
+
+O backend não materializa todo o recorte no processo web. A interface distingue
+carregamento, ausência de projeções e falha da API, permite carregar a página
+seguinte e informa quando o limite de renderização foi atingido.
+\end{infobox}
+
+\subsection{Métrica de similaridade}
+
+A plataforma utiliza distância ou similaridade de cosseno para comparar vetores.
+
+Para dois vetores $u$ e $v$, a similaridade de cosseno é:
+
+\[
+\operatorname{sim}(u,v) =
+\frac{u \cdot v}{\|u\|\|v\|}
+\]
+
+A distância correspondente pode ser definida como:
+
+\[
+\operatorname{dist}(u,v) = 1 - \operatorname{sim}(u,v)
+\]
+
+No \texttt{pgvector}, os operadores \texttt{<->} e \texttt{<=>} representam,
+respectivamente, distância euclidiana e distância de cosseno. O operador e a
+métrica adotados por cada consulta devem ser compatíveis com a configuração do
+índice e registrados junto aos parâmetros do processo.
+
+Na consulta semântica interativa, a distância cosseno $d$ é convertida na
+pontuação exibida por $1/(1+d)$. Embora o campo JSON ainda seja denominado
+\texttt{distance}, ele contém essa pontuação, na qual valores maiores indicam
+maior proximidade. O módulo de sobrepreço usa outra conversão,
+$1-d$. A padronização dos nomes e das fórmulas é uma evolução planejada.
+
+% =========================================================
+\section{Modelo de Dados}
+% =========================================================
+
+\subsection{Tabela de empenhos}
+
+A tabela \texttt{empenhos} armazena os registros administrativos originais. A
+coluna numérica \texttt{id} é a chave primária; \texttt{idempenho} possui uma
+restrição de unicidade e preserva o identificador de negócio recebido da fonte.
+
+Os principais grupos de atributos são:
+
+\begin{itemize}
+    \item identificação: \texttt{idempenho}, \texttt{ano}, \texttt{nrempenho};
+    \item contexto institucional: \texttt{ente}, \texttt{unidade}, \texttt{idunid};
+    \item fornecedor: \texttt{credor}, \texttt{cpfcnpjcredor}, \texttt{cnpjraiz};
+    \item classificação: \texttt{elemento}, \texttt{elemdespesatce}, \texttt{funcao};
+    \item temporalidade: \texttt{dtempenho}, \texttt{dtanomes};
+    \item valores: \texttt{vlr\_empenhado}, \texttt{vlr\_liquidado}, \texttt{vlr\_pago};
+    \item descrição: \texttt{historico};
+    \item vínculos: \texttt{nrlicitacao}, \texttt{idcontrato}.
+\end{itemize}
+
+\subsection{Tabela de embeddings}
+
+\begin{lstlisting}[style=sqlstyle]
+CREATE TABLE IF NOT EXISTS empenho_embeddings (
+    idempenho       varchar PRIMARY KEY,
+    embedding       vector(384),
+    embedding_reduced vector(3),
+    embedding_array float4[],
+    id_empenho      bigint,
+    CONSTRAINT fk_embedding_empenho
+        FOREIGN KEY (id_empenho) REFERENCES empenhos(id)
+);
+\end{lstlisting}
+
+A separação entre dados administrativos e embeddings permite:
+
+\begin{itemize}
+    \item atualizar modelos sem alterar os dados originais;
+    \item gerar embeddings incrementalmente;
+    \item associar os vetores ao identificador de negócio dos empenhos;
+    \item comparar versões de representação.
+\end{itemize}
+
+As tabelas que constituem uma geração analítica existem exclusivamente nos
+esquemas versionados criados pelo pipeline. Cada um declara a chave estrangeira de
+\texttt{empenho\_embeddings.id\_empenho} para \texttt{empenhos.id}. O schema
+\texttt{public} fica restrito às tabelas de autenticação, autorização, sessões,
+auditoria administrativa e controle das execuções do pipeline.
+
+\subsection{Tabelas auxiliares}
+
+A tabela \texttt{empenho\_distancias} registra pares de empenhos e a
+similaridade pré-calculada dentro do recorte formado por ente, jurisdicionado,
+ano e elemento da despesa. Esses pares alimentam o processamento de grupos de
+fracionamento sem exigir a recomputação de todas as distâncias no fluxo
+interativo.
+
+As tabelas \texttt{clusters\_fracionamento} armazenam os grupos
+pré-processados de possível fracionamento. O schema operacional
+\texttt{nemesis\_cache}, separado de \texttt{public} e das gerações, armazena
+resultados reutilizáveis da análise de variabilidade. A tabela singleton
+\texttt{embedding\_model\_metadata} identifica o modelo compatível com os
+vetores armazenados.
+
+As tabelas \texttt{municipios} e \texttt{jurisdicionados} organizam a relação
+entre órgãos fiscalizados e municípios. Elas apoiam filtros administrativos e
+a associação territorial usada pelo painel geográfico. A geometria exibida no
+navegador não fica nessas tabelas: ela é servida a partir do GeoJSON municipal
+simplificado e versionado em \texttt{backend/data/geografia}.
+
+As tabelas \texttt{autocomplete\_credores} e
+\texttt{autocomplete\_elementos} mantêm valores únicos, formas normalizadas e
+frequências para a sugestão de filtros. Elas pertencem ao schema da geração
+ativa e são reconstruídas ao final da carga. Índices GiST da extensão
+\texttt{pg\_trgm} permitem ordenar os vizinhos textuais sem percorrer ou
+transferir todos os credores no fluxo interativo.
+
+\subsection{Metadados do pipeline transacional}
+
+As tabelas de controle ficam em \texttt{public}, fora dos esquemas versionados,
+para permanecerem acessíveis antes e depois de cada ativação:
+
+\begingroup
+\small
+\begin{longtable}{p{0.28\textwidth}p{0.62\textwidth}}
+\toprule
+\textbf{Tabela} & \textbf{Finalidade} \\
+\midrule
+\path{pipeline_runs} & Identidade, estado, entrada, hashes, parâmetros, revisão do código, esquema de staging e geração anterior. \\
+\path{pipeline_steps} & Ordem, estado, contagens, detalhes e erros das etapas de uma execução. \\
+\path{pipeline_work_units} & Checkpoints retomáveis por lote, grupo ou ano, com tentativa, contagens e erro. \\
+\path{pipeline_artifacts} & Nome lógico, tipo, localização relativa, checksum, contagem de linhas e metadados dos arquivos. \\
+\path{pipeline_active_generation} & Ponteiro singleton para o \texttt{run\_id} servido pela aplicação. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Cada esquema \texttt{pipeline\_<run\_id>} possui sequências e tabelas próprias
+para empenhos, embeddings, metadados do modelo, distâncias, grupos e snapshots
+temporais dos indicadores. Cada linha de
+\texttt{indicador\_snapshots} associa um indicador e ano ao período processado,
+às datas mínima e máxima observadas, à natureza da fonte, à política de
+atualização e à identidade da fonte. A
+criação não copia resultados de outra geração. Essa separação
+permite processar e validar uma reconstrução sem mudar o \texttt{search\_path}
+das requisições ativas.
+
+As tabelas versionadas recebem triggers que recusam \texttt{INSERT},
+\texttt{UPDATE}, \texttt{DELETE} e \texttt{TRUNCATE} enquanto sua geração
+estiver ativa. O pipeline grava no schema durante o staging; depois da
+ativação, qualquer mudança de dados ou embeddings exige uma nova geração.
+
+\subsection{Produtores, consumidores e atualização}
+
+\begingroup
+\small
+\begin{longtable}{p{0.24\textwidth}p{0.23\textwidth}p{0.24\textwidth}p{0.18\textwidth}}
+\toprule
+\textbf{Entidade} & \textbf{Produtor} & \textbf{Consumidores principais} & \textbf{Atualização} \\
+\midrule
+\texttt{empenhos} & \texttt{load\_empenhos.py} & APIs e processamentos em lote & Inserção ou \textit{upsert} em lotes \\
+\path{empenho_embeddings} & \path{generate_embeddings.py} & Busca, 3D, distâncias e variabilidade & Incremental por \texttt{idempenho} \\
+\path{embedding_model_metadata} & Gerador de embeddings & Gerador, validação, API e governança & Uma identidade por geração \\
+\path{empenho_distancias} & \path{generate_distances.py} & Gerador de fracionamentos & Reconstrução por grupo; checkpoint explícito no pipeline \\
+\path{clusters_fracionamento} & Gerador de fracionamentos & Conciliação e consultas administrativas & Substituição por ano \\
+Parquet de fracionamento & Gerador de fracionamentos & API de grupos e painel geográfico & Substituição atômica por ano \\
+\path{indicador_snapshots} & Pipeline de grupos & API geográfica e validação & \textit{Upsert} por indicador e ano \\
+\path{variabilidade_geografica} & Pipeline de variabilidade & API geográfica de variabilidade & Substituição por ano \\
+\path{variabilidade_geografica_grupos} & Pipeline de variabilidade & Detalhamento e validação & Substituição por ano \\
+\path{sobrepreco_geografico} & Pipeline de sobrepreço & API geográfica de sobrepreço & Substituição por ano \\
+\path{sobrepreco_geografico_sinalizacoes} & Pipeline de sobrepreço & Detalhamento e validação & Substituição por ano \\
+\path{nemesis_cache.variabilidade_semantica} & API de variabilidade & API de variabilidade & \textit{Upsert} por fingerprint de conteúdo \\
+Catálogos de autocomplete & Carregador de empenhos & API de preenchimento & Reconstrução transacional após a carga \\
+GeoJSON e aliases & Preparador da malha & API geográfica e frontend & Substituição versionada \\
+\path{empenhos_por_ano} & Pipeline transacional & Scripts offline auxiliares & Reconstrução na geração \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+O orquestrador transacional mantém as tabelas derivadas em um esquema de
+\textit{staging} identificado pelo \texttt{run\_id}. Após a geração dos grupos,
+o comando \texttt{python -m pipeline validate <run\_id>} concilia as contagens
+do PostgreSQL e dos Parquets, verifica seus checksums, confirma a cobertura e a
+identidade do modelo de embeddings, exige checkpoints completos das distâncias
+e dos lotes de carga e embeddings, além de validar o mapeamento geográfico dos
+entes. O relatório JSON é preservado mesmo
+em reprovação; somente uma execução aprovada recebe o estado
+\texttt{validated}. O comando \texttt{pipeline activate} troca, em uma única
+transação, o registro de \texttt{pipeline\_active\_generation}. Ao retirar uma
+conexão do pool, o backend configura o \texttt{search\_path} para o esquema
+ativo seguido de \texttt{public}; os artefatos são localizados pelo mesmo
+\texttt{run\_id}. A coluna \texttt{location} registra um caminho relativo ao
+diretório da execução; o backend o resolve sob
+\texttt{PIPELINE\_RUNS\_DIR/<run\_id>}. O cache de variabilidade fica em
+\texttt{nemesis\_cache} e os caches de Parquet usam o caminho versionado.
+\texttt{pipeline rollback}
+restaura o ponteiro anterior sem copiar tabelas ou arquivos.
+
+\subsection{Visão materializada integrada}
+
+\begin{lstlisting}[style=sqlstyle]
+CREATE MATERIALIZED VIEW empenhos_por_ano AS
+SELECT
+    e.ano,
+    e.idempenho,
+    e.ente,
+    e.idunid,
+    e.elemdespesatce,
+    e.credor,
+    e.cnpjraiz,
+    e.cpfcnpjcredorqtnrs,
+    e.cpfcnpjcredor,
+    e.vlr_empenhado,
+    e.dtempenho,
+    e.historico,
+    e.nrlicitacao,
+    e.idcontrato,
+    emb.embedding,
+    emb.embedding_array
+FROM empenhos e
+LEFT JOIN empenho_embeddings emb
+    ON e.idempenho = emb.idempenho;
+\end{lstlisting}
+
+A visão materializada pertence ao esquema de cada geração e oferece uma base
+integrada para scripts auxiliares. Ela possui índices por ano, identificador,
+recorte administrativo e um índice parcial para empenhos de até R\$ 8.000. O
+pipeline a reconstrói depois da carga dos empenhos e embeddings.
+
+As APIs principais consultam atualmente as tabelas base; a view é consumida
+por scripts offline como \texttt{detectar\_licitacao.py} e
+\texttt{sinalizar\_folha.py}. Portanto, sua atualização não substitui a
+regeneração das distâncias, grupos ou caches.
+
+\subsection{Diagrama simplificado}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={font=\footnotesize, align=center},
+    entity/.style={
+        rectangle,
+        draw=black!70,
+        thick,
+        rounded corners=3pt,
+        fill=blue!5,
+        minimum width=5.5cm,
+        minimum height=2.5cm,
+        inner sep=9pt
+    },
+    semantic/.style={
+        rectangle,
+        draw=black!70,
+        thick,
+        rounded corners=3pt,
+        fill=orange!6,
+        minimum width=5.5cm,
+        minimum height=2.5cm,
+        inner sep=9pt
+    },
+    view/.style={
+        rectangle,
+        draw=black!70,
+        thick,
+        rounded corners=3pt,
+        fill=green!6,
+        minimum width=6.0cm,
+        minimum height=2.2cm,
+        inner sep=9pt
+    },
+    rel/.style={->, thick, black!70}
+]
+
+\node[entity] (empenhos) {
+\textbf{empenhos}\\[4pt]
+\texttt{id} (PK)\\
+\texttt{idempenho} (UNIQUE)\\
+ano, ente, idunid\\
+credor, valores, datas\\
+\texttt{historico}
+};
+
+\node[semantic, right=3.5cm of empenhos] (emb) {
+\textbf{empenho\_embeddings}\\[4pt]
+\texttt{idempenho} (PK)\\
+\texttt{id\_empenho} (FK)\\
+\texttt{embedding vector(384)}\\
+\texttt{embedding\_array}
+};
+
+\node (mid) at ($(empenhos)!0.5!(emb)$) {};
+
+\node[view, below=2.7cm of mid] (view) {
+\textbf{empenhos\_por\_ano}\\[4pt]
+Dados administrativos\\
++ representação semântica
+};
+
+\draw[rel] (empenhos.east) -- node[above]{chave estrangeira 1:1} (emb.west);
+\draw[rel] (empenhos.south) -- (view.north west);
+\draw[rel] (emb.south) -- (view.north east);
+
+\end{tikzpicture}
+\caption{Modelo de dados simplificado.}
+\label{fig:modelo-dados}
+\end{figure}
+
+% =========================================================
+\section{Fluxos Analíticos}
+% =========================================================
+
+\subsection{Busca semântica}
+
+O fluxo é composto pelas seguintes etapas:
+
+\begin{enumerate}
+    \item usuário define filtros e texto;
+    \item backend valida a requisição;
+    \item texto é transformado em embedding;
+    \item os filtros relacionais são aplicados ao conjunto de empenhos;
+    \item o PostgreSQL recupera os 200 embeddings mais próximos dentro do
+    recorte filtrado;
+    \item a distância é convertida em pontuação $1/(1+d)$ e resultados abaixo
+    de 0,6 são removidos;
+    \item opcionalmente, até 80 candidatos são enviados ao reranqueamento por
+    LLM e os 50 primeiros recebem pontuação híbrida;
+    \item registros e metadados são retornados à interface.
+\end{enumerate}
+
+\begin{algorithm}[H]
+\caption{Consulta semântica de empenhos}
+\label{alg:consulta}
+\begin{algorithmic}[1]
+\Require Texto de consulta $q$, filtros $F$, limite $k$
+\State $v_q \gets \operatorname{Embed}(q)$
+\State $E_F \gets \operatorname{FiltrarEmpenhos}(E, F)$
+\State $R \gets \operatorname{KNN}(E_F,v_q,200)$
+\State Para cada $e \in R$, calcular $s_e \gets 1/(1+d_e)$
+\State Remover resultados com $s_e < 0{,}6$ e ordenar por $s_e$ decrescente
+\If{reranqueamento LLM estiver habilitado}
+    \State Avaliar até 80 candidatos e combinar
+    $s'_e \gets \alpha s_e + (1-\alpha)s_{LLM}$ nos 50 primeiros
+\EndIf
+\State Retornar registros e metadados
+\end{algorithmic}
+\end{algorithm}
+
+O reranqueamento exige simultaneamente
+\texttt{CONSULTA\_LLM\_RERANK=1} e \texttt{OPENAI\_API\_KEY}. O peso
+$\alpha$ é definido por \texttt{CONSULTA\_RERANK\_ALPHA}, cujo padrão é 0,9,
+e o modelo por \texttt{OPENAI\_FILTER\_MODEL}. Falhas na integração preservam
+os resultados locais.
+
+\begin{infobox}
+\textbf{Busca vetorial pré-filtrada}
+
+A consulta combina \texttt{empenhos} e \texttt{empenho\_embeddings} em uma
+única instrução SQL parametrizada. Os filtros de ente, unidade, credor e
+elemento da despesa integram a cláusula \texttt{WHERE}, antes da ordenação pela
+distância de cosseno e do limite de 200 candidatos. Em recortes filtrados, a
+expressão de ordenação impede o uso do índice aproximado e calcula o top-k
+exato dentro do universo selecionado. Sem filtros estruturados, a busca global
+permanece apta a usar o índice IVFFLAT.
+\end{infobox}
+
+\subsection{Detecção de possível fracionamento}
+
+A detecção é formulada como um problema de construção de grafo semântico-temporal.
+
+Cada empenho é representado como um vértice. Uma aresta é criada quando dois registros satisfazem simultaneamente:
+
+\begin{itemize}
+    \item limiar mínimo de similaridade semântica;
+    \item janela temporal máxima;
+    \item pertencimento ao mesmo recorte institucional;
+    \item compatibilidade do elemento da despesa, quando aplicável.
+\end{itemize}
+
+Componentes conexos são interpretados como grupos candidatos e filtrados por tamanho e valor agregado.
+
+\begin{algorithm}[H]
+\caption{Detecção de grupos de possível fracionamento}
+\label{alg:fracionamento}
+\begin{algorithmic}[1]
+\Require Empenhos $E$, similaridades $D$, $\tau_{sim}$, $\tau_{tempo}$,
+$\tau_{valor}$, $\tau_{tam}$
+\ForAll{recortes institucionais e elementos da despesa}
+    \State Criar grafo vazio $G$
+    \State Adicionar um vértice para cada empenho do recorte
+    \ForAll{pares $(e_i,e_j)$ com similaridade disponível}
+        \If{$sim(e_i,e_j) \geq \tau_{sim}$ e
+        $|data(e_i)-data(e_j)| \leq \tau_{tempo}$}
+            \State Adicionar aresta $(e_i,e_j)$
+        \EndIf
+    \EndFor
+    \ForAll{componentes conexos $C$ de $G$}
+        \If{$|C| \geq \tau_{tam}$ e
+        $\sum_{e \in C} valor(e) > \tau_{valor}$}
+            \State Registrar $C$ como grupo candidato
+        \EndIf
+    \EndFor
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+O gerador seleciona inicialmente empenhos individuais com valor menor ou igual
+a \texttt{--valor\_limiar}. Para cada combinação de ente, jurisdicionado e
+elemento da despesa, recupera da tabela de distâncias somente pares acima de
+\texttt{--sim\_limiar}. Uma aresta é mantida quando as datas estão dentro da
+janela; componentes abaixo de \texttt{--min\_cluster} ou cuja soma não exceda
+o valor limiar são descartados.
+
+Os principais parâmetros e valores padrão são:
+
+\begin{longtable}{p{0.27\textwidth}p{0.17\textwidth}p{0.46\textwidth}}
+\toprule
+\textbf{Parâmetro} & \textbf{Padrão} & \textbf{Efeito} \\
+\midrule
+\texttt{--ano} & 2018 & Exercício processado. \\
+\texttt{--valor\_limiar} & 8000 & Máximo individual e mínimo, exclusivo, da soma do grupo. \\
+\texttt{--janela\_dias} & 60 & Distância temporal máxima de uma aresta. \\
+\texttt{--sim\_limiar} & 0,85 & Similaridade mínima consultada. \\
+\texttt{--min\_cluster} & 3 & Quantidade mínima de vértices no componente. \\
+\texttt{--data\_inicio}, \texttt{--data\_fim} & Ano completo & Intervalo, obrigatoriamente contido no ano. \\
+\texttt{--n\_jobs} & -1 & Threads usadas na construção dos grafos; -1 usa todos os núcleos. \\
+\texttt{--diagnostico} & Desativado & Produz somente o relatório de seleção. \\
+\texttt{--dry\_run} & Desativado & Constrói e contabiliza grupos sem persistir. \\
+\bottomrule
+\end{longtable}
+
+A seleção e o diagnóstico compartilham um snapshot PostgreSQL
+\texttt{REPEATABLE READ, READ ONLY}. O acesso às distâncias ocorre
+sequencialmente por jurisdicionado e elemento, aproveitando a ordem do índice;
+somente a construção dos grafos já carregados em memória é paralelizada por
+threads.
+
+Na persistência, o gerador prepara primeiro um Parquet temporário, substitui em
+uma transação todas as linhas do ano em \texttt{clusters\_fracionamento} e,
+após o commit, move atomicamente o arquivo para
+\path{data/fracionamento/grupo_fracionamento_<ano>.parquet}. O metadado
+\texttt{nemesis\_relatorio} do Parquet contém parâmetros, política, intervalo e
+contagens da execução. A substituição é atômica em cada armazenamento, mas não forma
+uma transação única entre PostgreSQL e sistema de arquivos.
+
+A API consulta exclusivamente o Parquet registrado para a geração ativa. Ela
+filtra por jurisdicionado e grupo, retornando à interface o recorte
+necessário. Essa separação retira o custo de construção do grafo do fluxo
+interativo.
+
+\subsection{Filtragem por natureza da despesa}
+
+A filtragem é opcional e só é ativada por
+\texttt{--filtrar\_natureza}. Sem essa opção, o gerador mantém todos os
+empenhos que atendam aos demais critérios. Quando ativada, lê por padrão
+\texttt{backend/auditoria/politica\_natureza\_sigfis\_2026.json}; outro JSON
+pode ser indicado por \texttt{--politica\_natureza}.
+
+A política padrão é uma proposta baseada na tabela de dispensa de vinculação
+Empenho--Contrato do Manual de Operação do SIGFIS 2026. Ela exclui um empenho
+quando seu GND pertence a \texttt{1, 2, 5, 6} ou quando o elemento pertence à
+lista:
+
+\begin{quote}
+\texttt{01, 03, 04, 06, 07, 08, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 31, 41, 42, 43, 45, 46, 47, 48,
+49, 53, 54, 55, 56, 57, 58, 59, 65, 70, 71, 72, 73, 74, 75, 76, 77, 81,
+86, 91, 93, 94, 95, 96, 97, 98}.
+\end{quote}
+
+O código da natureza deve possuir oito algarismos e uma categoria inicial 3 ou
+4, GND entre 1 e 6 e elemento entre 01 e 99. A normalização usa primeiro
+\texttt{cod\_elem} quando ele é um inteiro de oito algarismos. Como fallback,
+usa os oito últimos algarismos de \texttt{elemento}, desde que o valor tenha
+ao menos oito dígitos e passe pela mesma validação. Valores inválidos são
+classificados com fonte desconhecida e permanecem na análise.
+
+O arquivo de política deve conter nome, referência, lista de GNDs e lista de
+elementos, sem duplicatas e com códigos textuais de tamanho válido. Seu hash
+SHA-256, calculado sobre os bytes do JSON, é incorporado ao relatório. O
+diagnóstico contabiliza registros antes e depois do filtro, exclusões por GND e
+elemento, uso do fallback e ausência de classificação.
+
+\begin{warningbox}
+\textbf{Limitação de interpretação}
+
+Dispensa de vinculação a contrato não equivale automaticamente à irrelevância
+para toda análise de fracionamento. A política padrão permanece identificada no
+próprio JSON como proposta para validação pelo auditor e exige ativação
+explícita. Alterações na política exigem regenerar os grupos e reavaliar os
+indicadores geográficos derivados.
+\end{warningbox}
+
+\subsection{Análise de sobrepreço}
+
+O módulo constrói dinamicamente um grupo semântico de referência e aplica estatísticas robustas.
+
+O limiar superior implementado é definido por:
+
+\[
+T = Q_3 + \lambda \cdot IQR
+\]
+
+onde:
+
+\[
+IQR = Q_3 - Q_1
+\]
+
+\begin{algorithm}[H]
+\caption{Análise semântico-estatística de valores}
+\label{alg:sobrepreco}
+\begin{algorithmic}[1]
+\Require Texto $q$, ano $a$, embeddings $V$, distância máxima $\tau_d$,
+limite $k$, amostra mínima $n_{min}$ e multiplicador $\lambda$
+\State $v_q \gets \operatorname{Embed}(q)$
+\State $R \gets$ até $k$ empenhos do ano $a$ com
+$dist(v_q,v_e) \leq \tau_d$
+\State Calcular $Q_1$, $Q_3$ e $IQR$
+\State $T_e \gets Q_3 + \lambda \cdot IQR$
+\If{$|R| \geq n_{min}$, houver ao menos quatro valores distintos e $IQR > 0$}
+    \State Habilitar a sinalização e definir $T \gets T_e$
+\EndIf
+\State Retornar o resumo, a suficiência, o limiar aplicável e os registros
+\end{algorithmic}
+\end{algorithm}
+
+O endpoint usa, por padrão, distância máxima 0,6, limite de 500 registros,
+amostra mínima de 20 valores válidos, quatro valores distintos e multiplicador
+IQR de 1,5. \texttt{min\_amostra} pode variar entre 4 e 500, e
+\texttt{multiplicador\_iqr}, entre 0,5 e 5,0. Quando omitidos, os valores vêm
+de \texttt{SOBREPRECO\_MIN\_AMOSTRA} e
+\texttt{SOBREPRECO\_IQR\_MULTIPLIER}; a diversidade mínima é definida por
+\texttt{SOBREPRECO\_MIN\_VALORES\_DISTINTOS}.
+
+O resumo sempre preserva as estatísticas descritivas calculáveis e registra as
+contagens, a política e o método linear dos quartis. A sinalização só é
+habilitada no estado \path{amostra_suficiente}. Nos estados
+\path{sem_dados}, \path{sem_valores_validos}, \path{amostra_insuficiente},
+\path{valores_distintos_insuficientes} ou \path{dispersao_nula},
+\path{limiar_iqr} permanece nulo. O valor calculado continua disponível como
+\path{limiar_iqr_exploratorio}, sem autorizar classificação. A regra é aplicada
+novamente ao grupo filtrado pela LLM, pois ele constitui a amostra efetivamente
+exibida.
+
+Quando \texttt{OPENAI\_API\_KEY} está definida, um modelo de linguagem tenta
+remover do grupo itens semanticamente incompatíveis com a descrição. Não há
+uma chave independente para habilitar essa etapa no módulo de sobrepreço. Em
+caso de ausência da credencial, resposta inválida ou falha da integração, o
+endpoint preserva o grupo semântico local e informa que o filtro não foi
+aplicado.
+
+\begin{infobox}
+\textbf{Suficiência estatística implementada}
+
+A interface identifica análises inconclusivas, não mostra o limiar como
+aplicável e não classifica os empenhos como acima ou dentro do padrão enquanto
+a amostra não satisfizer a política. Os padrões 20, quatro e 1,5 são parâmetros
+operacionais iniciais e ainda devem ser calibrados com dados históricos e
+validados pelos auditores.
+\end{infobox}
+
+\subsection{Consistência descritiva}
+
+A consistência é avaliada pela dispersão semântica dentro de grupos definidos por atributos administrativos.
+
+\begin{algorithm}[H]
+\caption{Avaliação de variabilidade semântica}
+\label{alg:consistencia}
+\begin{algorithmic}[1]
+\Require Grupos $G$, embeddings $V$, tamanho mínimo $\tau_{min}$,
+tamanho máximo $\tau_{max}$
+\ForAll{grupos administrativos $g \in G$}
+    \If{$|g| < \tau_{min}$ ou $|g| > \tau_{max}$}
+        \State Continuar
+    \EndIf
+    \State $D \gets \emptyset$
+    \ForAll{pares $(e_i,e_j)$, com $i<j$}
+        \State $d_{ij} \gets 1-\cos(v_i,v_j)$
+        \State Adicionar $d_{ij}$ a $D$
+    \EndFor
+    \State $S_g \gets \operatorname{media}(D)$
+    \State Registrar $(g,S_g)$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+O endpoint \path{/api/variabilidade-semantica} aceita agrupamento por
+\texttt{ente} ou por \texttt{jurisdicionado}; neste último caso, a chave é
+\texttt{idunid} e a resposta inclui o nome da unidade. Dentro de cada chave,
+os empenhos são subdivididos pela raiz do CNPJ do credor. Registros sem raiz de
+CNPJ ou sem a chave administrativa são ignorados.
+
+Para cada combinação elegível, o PostgreSQL calcula a distância cosseno de
+todos os pares distintos e devolve a média como
+\texttt{semantic\_variability}. Valores maiores indicam históricos mais
+dispersos. A resposta inclui quantidade de empenhos, data média e valor total,
+e é ordenada por variabilidade decrescente.
+
+Os parâmetros \texttt{min\_n} e \texttt{max\_n} limitam os grupos; os padrões
+são 5 e 50. \texttt{limit} tem padrão 200 e máximo 10.000, enquanto
+\texttt{offset} controla a paginação. \texttt{group\_key} e
+\texttt{cnpjraiz} permitem restringir a consulta. Como o cálculo é quadrático
+no número de registros, \texttt{max\_n} também atua como proteção de custo.
+
+O cache só é consultado quando \texttt{group\_key} e \texttt{cnpjraiz} são
+informados simultaneamente. Ele fica no schema estável \texttt{nemesis\_cache}
+e armazena apenas a variabilidade semântica, que é a parcela onerosa do
+cálculo. Quantidade, data média e valor total continuam sendo obtidos da
+geração ativa.
+
+A chave inclui o grupo, um SHA-256 determinístico dos identificadores,
+históricos, valores, datas e embeddings, a identidade do modelo, o modo de
+cálculo e a versão do algoritmo. Dessa forma, gerações com conteúdo idêntico
+podem reutilizar a entrada; qualquer mudança relevante produz outra chave e
+força o recálculo. \texttt{min\_n} e \texttt{max\_n} controlam somente a
+elegibilidade do grupo e não alteram o resultado pareado.
+
+O endpoint \path{/api/variabilidade-semantica/empenhos} detalha os registros
+de uma combinação. Ele exige a chave e a raiz do CNPJ, oferece paginação com
+limite padrão 50 e máximo 500, e permite ordenar por data, valor ou
+identificador, em ordem ascendente ou descendente.
+
+\begin{infobox}
+\textbf{Cache compartilhado implementado}
+
+Cada entrada registra a geração que a produziu, os fingerprints de conteúdo e
+modelo, a versão do algoritmo e os horários de criação e último uso. A migração
+\path{sql/variabilidade_cache.sql} cria o schema e a tabela compartilhada; ela
+deve ser aplicada também em instalações existentes.
+\end{infobox}
+
+\subsection{Preenchimento automático de filtros}
+
+O endpoint \texttt{/api/auto-filling} recebe \texttt{consulta},
+\texttt{tipo} e \texttt{unidade}. O tipo 1 retorna o catálogo completo de
+entes e suas unidades com \texttt{idunid}. O tipo 2 consulta elementos da
+despesa, opcionalmente restritos à unidade informada; o tipo 3 consulta
+credores.
+
+Os tipos aceitos são validados pelo schema; qualquer outro inteiro, texto ou
+valor ausente recebe HTTP 422. Consultas de elementos exigem dois caracteres e
+consultas de credores, três. Caixa e espaços consecutivos são normalizados.
+
+Elementos e credores são obtidos de catálogos reconstruídos após cada carga. O
+PostgreSQL ordena os valores pela distância de trigramas usando índices GiST e
+devolve no máximo cinco sugestões, com os campos \texttt{best\_match} e
+\texttt{score}. Frequência e ordem alfabética formam os desempates. A
+requisição não executa \texttt{SELECT DISTINCT} sobre \texttt{empenhos} nem
+transfere o catálogo completo ao FastAPI. O frontend aplica atraso de 300 ms,
+cancela a requisição anterior e ignora respostas obsoletas. O método permanece
+lexical e não usa embeddings.
+
+A extensão \texttt{pg\_trgm} é criada no bootstrap do banco. O pipeline cria
+os catálogos dentro de cada schema de staging e valida sua cobertura antes da
+ativação.
+
+% =========================================================
+\section{Visualizações e Indicadores Geográficos}
+% =========================================================
+
+O painel geográfico compara resultados de possível fracionamento entre os
+municípios do Estado do Rio de Janeiro. Ele combina três fontes:
+
+\begin{itemize}
+    \item a malha municipal simplificada em GeoJSON;
+    \item os Parquets anuais de grupos de fracionamento;
+    \item o PostgreSQL, usado para calcular cobertura e denominadores.
+\end{itemize}
+
+Os indicadores apoiam a priorização da auditoria. Eles não confirmam
+irregularidade nem estimam automaticamente dano ao erário. A tela é publicada
+em \path{/nemesis/indicadores-geograficos} e, como todos os endpoints do
+módulo, exige a permissão \texttt{fracionamento.read}.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    every node/.style={font=\footnotesize, align=center},
+    source/.style={rectangle, draw=black!65, rounded corners=2pt,
+        fill=green!6, minimum width=3.2cm, minimum height=1.0cm},
+    service/.style={rectangle, draw=black!65, rounded corners=2pt,
+        fill=orange!7, minimum width=3.8cm, minimum height=1.2cm},
+    client/.style={rectangle, draw=black!65, rounded corners=2pt,
+        fill=blue!7, minimum width=3.3cm, minimum height=1.0cm},
+    arrow/.style={->, thick, black!65}
+]
+\node[source] (parquet) {Parquets\\numeradores e configuração};
+\node[source, below=0.7cm of parquet] (postgres) {PostgreSQL\\cobertura e denominadores};
+\node[source, below=0.7cm of postgres] (geojson) {GeoJSON e aliases\\geometria e chave IBGE};
+\node[service, right=2.0cm of postgres] (api) {API geográfica\\agregação, filtros e situações};
+\node[client, right=2.0cm of api] (painel) {Painel React\\mapa, ranking e série};
+\draw[arrow] (parquet.east) -- (api.west);
+\draw[arrow] (postgres.east) -- (api.west);
+\draw[arrow] (geojson.east) -- (api.west);
+\draw[arrow] (api) -- (painel);
+\end{tikzpicture}
+}
+\caption{Fluxo dos dados dos indicadores geográficos.}
+\label{fig:fluxo-geografico}
+\end{figure}
+
+\subsection{Fonte geográfica e chave territorial}
+
+O arquivo \path{backend/data/geografia/municipios_rj_2025.geojson} deriva da
+Malha Municipal Digital 2025 do IBGE. O artefato contém os 92 municípios
+fluminenses, está em WGS 84 (EPSG:4326) e foi simplificado com tolerância de
+0,002 grau. A origem em SIRGAS 2000, a URL e os hashes SHA-256 ficam registrados
+em \texttt{backend/data/geografia/FONTE.md}.
+
+O código IBGE de sete dígitos é a chave territorial canônica. A associação com
+\texttt{empenhos.ente} remove acentos, converte para caixa alta e normaliza
+pontuação e espaços. Não se aceita correspondência aproximada silenciosa.
+Divergências validadas ficam em
+\texttt{aliases\_entes\_rj.json}; o relatório
+\texttt{relatorio\_mapeamento.json} registra associações ausentes ou ambíguas.
+
+Nos resultados atuais de 2018 a 2021 há 91 entes distintos, todos associados a
+um código IBGE. O município do Rio de Janeiro continua presente na malha e é
+representado como sem dados.
+
+Uma nova malha é preparada por
+\texttt{backend/scripts/preparar\_malha\_municipal.py}, que requer GDAL e
+\texttt{ogr2ogr}. O processo reprojeta, simplifica, padroniza os atributos
+\texttt{codigo\_ibge}, \texttt{nome}, \texttt{uf} e
+\texttt{area\_km2}, valida códigos e audita a correspondência com os Parquets.
+Após uma substituição, devem ser atualizados os hashes de origem e a constante
+\texttt{VERSAO\_MALHA} da API.
+
+\subsection{Métricas e denominadores}
+
+\begin{longtable}{p{0.28\textwidth}p{0.62\textwidth}}
+\toprule
+\textbf{Código} & \textbf{Definição} \\
+\midrule
+\texttt{grupos} & Quantidade de grupos distintos com indícios. \\
+\texttt{empenhos} & Empenhos distintos pertencentes aos grupos. \\
+\texttt{valor} & Soma dos valores dos empenhos pertencentes aos grupos. \\
+\path{grupos_por_mil_empenhos} & Grupos para cada mil empenhos elegíveis. \\
+\texttt{percentual\_valor} & Valor dos empenhos nos grupos dividido pelo valor elegível. \\
+\texttt{cobertura} & Quantidade de empenhos elegíveis analisados. \\
+\path{percentual_excluido_natureza} & Percentual excluído pela política de natureza entre os empenhos abaixo do valor limiar. \\
+\bottomrule
+\end{longtable}
+
+Os numeradores são agregados dos Parquets. Os denominadores vêm de uma consulta
+ao PostgreSQL que reproduz o intervalo, o valor limiar e a política de natureza
+registrados no metadado \texttt{nemesis\_relatorio}. Os mesmos filtros de
+elemento, credor e jurisdicionado são aplicados às duas fontes. Se a consulta de
+cobertura falhar, a API preserva as métricas absolutas, deixa as normalizadas
+indisponíveis e inclui um aviso na resposta.
+
+\texttt{INDICADORES\_MIN\_EMPENHOS} define a quantidade mínima de empenhos
+elegíveis para considerar a amostra suficiente; o padrão é 100. A insuficiência
+não remove o município da resposta.
+
+\subsection{Escalas e situações dos municípios}
+
+As escalas são fixas entre os anos de referência para que uma cor conserve o
+mesmo significado durante a comparação temporal. Os limites atuais resultam do
+percentil 98 dos valores municipais positivos de 2018 a 2021, seguido de
+arredondamento para leitura:
+
+\begin{longtable}{p{0.55\textwidth}r}
+\toprule
+\textbf{Métrica} & \textbf{Limite superior} \\
+\midrule
+Grupos & 110 \\
+Empenhos associados & 5.500 \\
+Valor associado & R\$ 11.000.000 \\
+Grupos por mil empenhos & 65 \\
+Percentual do valor associado & 90\% \\
+Cobertura & 7.000 \\
+Percentual excluído por natureza & 80\% \\
+\bottomrule
+\end{longtable}
+
+Valores superiores permanecem no resultado e recebem a cor máxima. Esses
+limites não são faixas de severidade aprovadas e precisam ser recalculados
+quando novos períodos ou outra política forem incorporados.
+
+Cada município recebe uma das seguintes situações:
+
+\begin{itemize}
+    \item \texttt{com\_indicios}: cobertura suficiente e ao menos um grupo;
+    \item \texttt{zero\_indicios}: cobertura suficiente e nenhum grupo;
+    \item \texttt{dados\_insuficientes}: há dados, mas a cobertura está abaixo
+    do mínimo configurado;
+    \item \texttt{sem\_dados}: nenhum registro recebido para o município;
+    \item \texttt{cobertura\_indisponivel}: existem grupos, mas o denominador
+    não pôde ser consultado.
+\end{itemize}
+
+\subsection{Filtros, série e detalhamento}
+
+O endpoint principal e a listagem de grupos aceitam ano, elemento exato sem
+distinção de caixa, trecho do credor, \texttt{idunid} exato e intervalo de
+datas. As datas devem estar ordenadas, pertencer ao ano solicitado e ficar
+dentro do intervalo registrado no Parquet; violações retornam HTTP 422.
+
+A resposta principal contém todos os municípios da malha, valores absoluto e
+normalizado, numerador, denominador, suficiência, situação, avisos, filtros,
+versão da malha e configuração do resultado. O bloco \texttt{snapshot}
+registra o período processado, a primeira e a última data de empenho
+observadas, o horário de processamento e ativação, a natureza da fonte, a
+política de atualização, o checksum da fonte e o
+\texttt{run\_id}. O campo legado \texttt{processado\_em} permanece na
+resposta com o mesmo valor persistido no snapshot.
+
+O prazo máximo é configurado por
+\path{--geography-freshness-days}; o padrão é 90 dias. A versão da política é
+configurada por \path{--geography-freshness-policy}; o padrão é
+\texttt{geografia-frescor-v1}.
+
+O modo da fonte é configurado por \path{--geography-source-mode}. Os valores
+aceitos representam um recorte histórico ou uma atualização contínua. A
+proveniência é informada por \path{--geography-source-description}. O padrão
+distribuído identifica a base como recorte histórico fornecido pelo TCE-RJ para
+validação. Nesse modo, a interface exibe a proveniência e o período coberto,
+sem alerta de defasagem.
+Para fontes contínuas, a API compara a data corrente com a data de extração ou,
+quando ela estiver ausente, com a data de processamento, e retorna
+\texttt{atual}, \texttt{proximo\_do\_limite}, \texttt{defasado} ou
+\texttt{indeterminado}. A maior data de empenho descreve a cobertura do recorte
+e não representa sua atualização operacional. A ativação exige o snapshot da
+geração; sua ausência impede que o resultado seja servido.
+
+O detalhamento municipal agrupa as linhas por cluster, jurisdicionado e
+elemento, ordena por valor e quantidade de empenhos e aceita limite entre 1 e
+500, com padrão 50. A série percorre todos os anos disponíveis, usa períodos
+anuais completos e compara cada ponto com o último ano anterior que possua
+valor. Ela aceita elemento, credor e jurisdicionado, mas não recebe um intervalo
+parcial de datas.
+
+\subsection{Endpoints e cache}
+
+O contrato é dividido em cinco operações:
+
+\begin{itemize}
+    \item \path{GET /api/indicadores-geograficos/metadata}: anos, métricas,
+    escalas, fonte e versão da malha;
+    \item \path{GET /api/indicadores-geograficos/malha}: GeoJSON com cache HTTP
+    público de 24 horas;
+    \item \path{GET /api/indicadores-geograficos}: indicadores municipais;
+    \item \path{GET /api/indicadores-geograficos/municipios/{codigo_ibge}/grupos}:
+    grupos prioritários do município;
+    \item \path{GET /api/indicadores-geograficos/municipios/{codigo_ibge}/serie}:
+    evolução anual e variações.
+\end{itemize}
+
+O catálogo da malha e dos aliases fica em um cache de uma entrada. A leitura de
+Parquets mantém até dois resultados em memória e usa caminho e data de
+modificação em nanossegundos como chave; a troca do arquivo invalida a leitura
+sem reiniciar a aplicação. As consultas de cobertura ao PostgreSQL não são
+cacheadas. Consequentemente, a série pode repetir uma consulta de cobertura para
+cada ano e ainda requer medição de desempenho com filtros representativos.
+
+\subsection{Variabilidade semântica territorial}
+
+O pipeline consolida, para cada ano, os grupos formados por município e raiz do
+CNPJ do fornecedor. Participam grupos com cinco a cinquenta empenhos por
+padrão; os limites podem ser definidos por
+\path{--variability-min-group} e \path{--variability-max-group}. A média
+municipal pondera a distância cosseno de cada grupo pela quantidade de pares,
+de modo que cada comparação entre embeddings tenha o mesmo peso.
+
+A tabela \path{variabilidade_geografica} registra grupos, empenhos e pares
+analisados, média ponderada, total recebido, total com embedding, cobertura,
+data de referência e versão do método. A tabela
+\path{variabilidade_geografica_grupos} preserva os grupos usados no cálculo. A
+validação concilia as duas tabelas e exige checkpoint e snapshot para cada ano.
+O painel em \path{/nemesis/variabilidade-semantica/geografia}, protegido por
+\path{variabilidade.read}, apresenta mapa, ranking, série anual e detalhamento
+dos grupos. As escalas visuais não constituem faixas de severidade.
+
+\subsection{Sobrepreço territorial}
+
+O pipeline avalia cada empenho com valor positivo e embedding como pivô. O
+grupo de referência contém até 200 empenhos semanticamente próximos, do mesmo
+elemento da despesa e pertencentes a outros municípios. A sinalização exige
+vinte referências, quatro valores distintos e IQR positivo; o pivô deve
+ultrapassar \(Q_3 + 1{,}5 \times IQR\). Todos esses parâmetros ficam
+registrados no manifesto.
+
+A tabela \path{sobrepreco_geografico} armazena os pivôs elegíveis, aqueles com
+amostra suficiente, a quantidade de sinalizações e a soma integral dos valores
+dos empenhos sinalizados. A tabela
+\path{sobrepreco_geografico_sinalizacoes} preserva as estatísticas e o limiar
+de cada pivô. A validação concilia contagem e valor entre resumo e
+detalhamento. O painel em \path{/nemesis/sobrepreco/geografia}, protegido por
+\path{sobrepreco.read}, oferece mapa, ranking, série e acesso aos empenhos
+priorizados. A soma exibida não constitui estimativa de dano ou de economia.
+
+\subsection{Benchmark anual do sobrepreço}
+
+O comando abaixo repete a consulta e a classificação de um ou mais exercícios
+em uma transação somente leitura, sem substituir consolidados, checkpoints ou
+snapshots:
+
+\begin{lstlisting}[style=bashstyle]
+python -m pipeline benchmark-overprice <run_id> --anos 2020
+\end{lstlisting}
+
+O relatório JSON registra contagens, tempos por fase, pivôs por segundo, CPU e
+pico de memória do processo cliente, distribuição das referências, versão,
+parâmetros, índices e tamanhos das relações do PostgreSQL. A opção
+\path{--explain-analyze} executa uma segunda passagem completa e acrescenta
+buffers, arquivos temporários e índices efetivamente usados. Seu custo fica
+separado do throughput principal e exige uma janela operacional controlada.
+
+\begin{warningbox}
+\textbf{Limitações conhecidas}
+
+Os três indicadores territoriais ainda dependem de validação pelos auditores.
+A data de extração da fonte permanece ausente quando o arquivo de entrada não
+fornece esse metadado. O custo do processamento anual dos pivôs de sobrepreço
+deve ser medido na base completa. A definição de faixas de severidade também
+permanece pendente de validação.
+\end{warningbox}
+
+% =========================================================
+\section{Desempenho e Escalabilidade}
+% =========================================================
+
+\subsection{Busca vetorial}
+
+A busca aproximada por vizinhos próximos deve utilizar índice compatível com a versão do \texttt{pgvector}, como IVFFLAT ou HNSW. O pipeline cria o índice
+IVFFLAT de cosseno depois de concluir a geração dos embeddings e atualiza as
+estatísticas da tabela antes das etapas seguintes.
+
+No IVFFLAT, parâmetros como o número de listas e as sondagens por consulta
+devem ser recalibrados quando o volume da base crescer, equilibrando latência e
+recuperação dos vizinhos relevantes.
+
+A escolha depende de:
+
+\begin{itemize}
+    \item volume de registros;
+    \item frequência de atualização;
+    \item memória disponível;
+    \item tolerância entre precisão e latência;
+    \item necessidade de reconstrução do índice.
+\end{itemize}
+
+\subsection{Particionamento lógico}
+
+A consulta semântica interativa restringe o universo por ente, unidade, credor
+e elemento da despesa antes de selecionar os 200 vizinhos mais próximos. Os
+índices relacionais de recorte e credor apoiam essa redução. Quando não há
+filtro estruturado, o universo é global e o índice vetorial aproximado pode ser
+usado diretamente.
+
+Essa estratégia:
+
+\begin{itemize}
+    \item reduz o número de candidatos;
+    \item melhora latência;
+    \item preserva contexto administrativo;
+    \item reduz falsos positivos.
+\end{itemize}
+
+\subsection{Pré-processamento}
+
+O módulo de fracionamento pode utilizar similaridades e grupos pré-computados. A etapa pesada é executada fora do fluxo interativo e os resultados são persistidos para exploração na interface.
+
+Os modelos da família SentenceTransformers são mantidos em cache local e
+carregados uma vez por processo do backend. Isso evita downloads e
+inicializações repetidas. Os diretórios de cache devem usar volume persistente
+quando o serviço for executado em contêineres.
+
+\subsection{Complexidade}
+
+Na forma ingênua, comparações par a par têm custo quadrático. O sistema reduz esse custo por:
+
+\begin{itemize}
+    \item partições administrativas;
+    \item índices vetoriais;
+    \item pré-cálculo;
+    \item processamento em lote;
+    \item limites de tamanho de grupos;
+    \item execução paralela, quando disponível.
+\end{itemize}
+
+% =========================================================
+\section{Autenticação e Autorização}
+% =========================================================
+
+A segurança de acesso adota controle baseado em papéis
+(\textit{Role-Based Access Control} -- RBAC). O login valida o hash da senha,
+cria uma sessão opaca e envia seu identificador em cookie \texttt{HttpOnly}.
+O PostgreSQL armazena somente o SHA-256 do identificador e do token CSRF. A
+cada requisição protegida, o backend valida a sessão, consulta o usuário ativo
+e carrega suas permissões.
+
+As senhas são armazenadas com \texttt{pbkdf2\_sha256}. A sessão expira após
+480 minutos por padrão e pode ser revogada no logout ou após uma alteração
+administrativa de senha, estado ou papéis.
+
+O frontend envia o cookie com \texttt{credentials: include} e mantém o token
+CSRF somente em memória. Requisições que alteram estado enviam também
+\texttt{X-CSRF-Token}; o backend confere o vínculo com a sessão e valida
+\texttt{Origin} ou \texttt{Referer} contra a lista de origens confiáveis. Ao
+iniciar, o cliente consulta \texttt{/auth/me} e rotaciona o CSRF. As rotas
+privadas também verificam no cliente a permissão retornada pelo backend, que
+continua sendo a autoridade para autorização.
+
+As falhas de login são contabilizadas em buckets hash por conta e por origem,
+compartilhados entre os processos no PostgreSQL. Os limites padrão são cinco
+falhas por conta e trinta por origem em quinze minutos, seguidos de bloqueio de
+quinze minutos. Usuários inexistentes passam por uma verificação de hash
+equivalente e recebem a mesma mensagem de credenciais inválidas.
+
+\subsection{Entidades conceituais}
+
+\begin{itemize}
+    \item \texttt{users}: identidades;
+    \item \texttt{roles}: papéis;
+    \item \texttt{permissions}: permissões;
+    \item \texttt{user\_roles}: associação usuário-papel;
+    \item \texttt{role\_permissions}: associação papel-permissão.
+    \item \texttt{auth\_sessions}: hashes, expiração e revogação das sessões.
+    \item \texttt{auth\_login\_throttles}: janelas e bloqueios de login.
+    \item \texttt{admin\_audit\_events}: trilha das alterações administrativas.
+\end{itemize}
+
+\subsection{Diagrama RBAC}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    every node/.style={font=\footnotesize, align=center},
+    entity/.style={
+        rectangle,
+        draw=black!70,
+        thick,
+        rounded corners=3pt,
+        fill=purple!6,
+        minimum width=4.2cm,
+        minimum height=1.6cm,
+        inner sep=8pt
+    },
+    assoc/.style={
+        rectangle,
+        draw=black!70,
+        thick,
+        rounded corners=2pt,
+        fill=gray!10,
+        minimum width=3.8cm,
+        minimum height=1.4cm,
+        inner sep=7pt
+    },
+    rel/.style={->, thick, black!70}
+]
+
+\node[entity] (users) {\textbf{users}\\id, username, password\_hash\\is\_active, created\_at};
+\node[entity, right=3.0cm of users] (roles) {\textbf{roles}\\id, name};
+\node[assoc, below=2.1cm of users] (ur) {\textbf{user\_roles}\\user\_id, role\_id};
+\node[assoc, below=2.1cm of roles] (rp) {\textbf{role\_permissions}\\role\_id, permission\_id};
+\node[entity, below=2.1cm of rp] (perm) {\textbf{permissions}\\id, code};
+
+\draw[rel] (users) -- (ur);
+\draw[rel] (roles) -- (ur);
+\draw[rel] (roles) -- (rp);
+\draw[rel] (perm) -- (rp);
+
+\end{tikzpicture}
+\caption{Modelo conceitual de autenticação e autorização.}
+\label{fig:rbac}
+\end{figure}
+
+O schema inicial cria os papéis \texttt{admin}, \texttt{avaliadorSOF} e
+\texttt{avaliadorICT}, e as permissões \texttt{consulta.read},
+\texttt{fracionamento.read}, \texttt{sobrepreco.read},
+\texttt{variabilidade.read}, \texttt{admin.manage} e
+\texttt{admin.audit.read}. A migração \path{sql/usage_analytics.sql} acrescenta
+\path{admin.usage.read}. O administrador recebe
+todas as permissões; \texttt{avaliadorICT} não recebe
+\texttt{admin.manage}; \texttt{avaliadorSOF} também não recebe
+\texttt{variabilidade.read}.
+
+As rotas administrativas permitem criar usuários, alterar senha ou estado,
+substituir seus papéis, consultar os catálogos e ler a auditoria paginada. Cada
+mutação grava, na mesma transação, ator, ação, alvo, estados anterior e
+posterior sanitizados, data, endereço, agente do cliente e identificador da
+requisição. Não existe coluna de e-mail nem de descrição nas tabelas atuais.
+
+\subsection{Controles operacionais adicionais}
+
+\begin{itemize}
+    \item publicar a aplicação por HTTPS;
+    \item revisar periodicamente a atribuição de papéis segundo o princípio do
+    menor privilégio;
+    \item integrar identidade institucional quando viável.
+\end{itemize}
+
+Em uma instalação nova pelo Docker Compose, a migração
+\path{sql/auth_security.sql} e a migração
+\path{sql/usage_analytics.sql} são aplicadas automaticamente durante a primeira
+criação do volume PostgreSQL. Como os scripts de inicialização não são
+executados novamente em volumes existentes, uma instalação anterior deve
+aplicar essa migração manualmente antes de habilitar as sessões opacas.
+
+Em homologação e produção, a aplicação deve ser publicada por HTTPS. O backend
+exige que o cookie de sessão tenha o atributo \texttt{Secure} e um nome iniciado
+por \texttt{\_\_Host-}; uma configuração incompatível impede a inicialização
+nesses ambientes. O certificado, o domínio definitivo e o HSTS devem ser
+configurados no Caddy ou no proxy reverso institucional responsável pela
+terminação TLS.
+
+O Caddy fornecido com o projeto publica inicialmente a política de conteúdo em
+modo \texttt{Report-Only}. Os fluxos que usam Plotly, Three.js e mapas devem ser
+validados antes de substituir esse cabeçalho por uma política impositiva.
+
+% =========================================================
+\section{Configuração e Implantação}
+% =========================================================
+
+\subsection{Variáveis de ambiente}
+
+As variáveis abaixo são consumidas pela implementação atual. A escolha do
+modelo de embeddings não usa variáveis de ambiente \texttt{MODEL\_NAME},
+\texttt{MODEL\_REVISION} ou \texttt{EMBEDDING\_DIMENSION}. Nome e revisão
+são definidos pelas chaves \texttt{embedding\_model} e
+\texttt{embedding\_model\_revision} de \texttt{backend/config.yaml}, ou pelos
+argumentos \texttt{--model} e \texttt{--model-revision} dos scripts
+compatíveis.
+
+\begin{lstlisting}[style=bashstyle]
+# Frontend
+REACT_APP_API_BASE_URL=https://host/api
+PUBLIC_URL=/nemesis
+
+# Backend
+CORS_ORIGINS=https://host
+CSRF_TRUSTED_ORIGINS=https://host
+APP_ENV=production
+NEMESIS_API_VERSION=1.0.0
+GEOGRAPHY_SOURCE_MODE=recorte_historico
+GEOGRAPHY_SOURCE_DESCRIPTION=Recorte historico fornecido pelo TCE-RJ para validacao
+AUTH_SESSION_COOKIE_NAME=__Host-nemesis_session
+AUTH_SESSION_SECURE=1
+AUTH_SESSION_SAMESITE=strict
+AUTH_SESSION_EXPIRE_MINUTES=480
+AUTH_LOGIN_WINDOW_SECONDS=900
+AUTH_LOGIN_ACCOUNT_LIMIT=5
+AUTH_LOGIN_ORIGIN_LIMIT=30
+AUTH_LOGIN_LOCK_SECONDS=900
+USAGE_ANALYTICS_ENABLED=1
+USAGE_RETENTION_DAYS=180
+PIPELINE_RUNS_DIR=/app/data/pipeline/runs
+
+# PostgreSQL
+POSTGRES_USER=nemesis
+POSTGRES_PASSWORD=<segredo>
+POSTGRES_DB=nemesis
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+
+# Opcional
+OPENAI_API_KEY=<segredo>
+OPENAI_FILTER_MODEL=<modelo>
+PORTAL_TRANSPARENCIA_API_KEY=<credencial-rotacionada>
+CONSULTA_LLM_RERANK=0
+CONSULTA_RERANK_ALPHA=0.9
+INDICADORES_MIN_EMPENHOS=100
+SOBREPRECO_MIN_AMOSTRA=20
+SOBREPRECO_MIN_VALORES_DISTINTOS=4
+SOBREPRECO_IQR_MULTIPLIER=1.5
+TRANSFORMERS_CACHE=/var/cache/huggingface
+HF_HOME=/var/cache/huggingface
+\end{lstlisting}
+
+\begingroup
+\small
+\begin{longtable}{p{0.28\textwidth}p{0.20\textwidth}p{0.14\textwidth}p{0.27\textwidth}}
+\toprule
+\textbf{Variável} & \textbf{Padrão} & \textbf{Obrigatória} & \textbf{Consumidor e finalidade} \\
+\midrule
+\path{REACT_APP_API_BASE_URL} & \path{http://localhost:8000} & No build & Frontend; endereço base da API. \\
+\texttt{PUBLIC\_URL} & \texttt{/nemesis} no Dockerfile & No build & Create React App; caminho dos recursos. \\
+\texttt{CORS\_ORIGINS} & Origens locais versionadas & Não & FastAPI; lista separada por vírgulas. \\
+\path{CSRF_TRUSTED_ORIGINS} & Valor de \texttt{CORS\_ORIGINS} & Em produção & Origens aceitas nas mutações autenticadas por cookie. \\
+\texttt{APP\_ENV} & \texttt{development} & Sim fora de desenvolvimento & Ativa a validação estrita da configuração de segurança. \\
+\path{NEMESIS_API_VERSION} & \texttt{1.0.0} & Não & Versão publicada no contrato OpenAPI. \\
+\path{GEOGRAPHY_SOURCE_MODE} & \path{recorte_historico} & Não & Fallback da API para distinguir recorte histórico de fonte contínua em gerações antigas. \\
+\path{GEOGRAPHY_SOURCE_DESCRIPTION} & Descrição institucional & Não & Proveniência exibida quando o snapshot não possui descrição persistida. \\
+\path{AUTH_SESSION_COOKIE_NAME} & \path{nemesis_session} & Não & Nome do cookie; deve começar por \texttt{\_\_Host-} fora de desenvolvimento. \\
+\path{AUTH_SESSION_SECURE} & Conforme o ambiente & Em produção & Exige transporte HTTPS do cookie. \\
+\path{AUTH_SESSION_SAMESITE} & \texttt{strict} & Não & Política \texttt{SameSite}; aceita \texttt{strict} ou \texttt{lax}. \\
+\path{AUTH_SESSION_EXPIRE_MINUTES} & 480 & Não & Prazo de expiração das sessões opacas. \\
+\path{AUTH_LOGIN_WINDOW_SECONDS} & 900 & Não & Janela de contagem das falhas de login. \\
+\path{AUTH_LOGIN_ACCOUNT_LIMIT} & 5 & Não & Limite de falhas por conta na janela. \\
+\path{AUTH_LOGIN_ORIGIN_LIMIT} & 30 & Não & Limite de falhas por origem na janela. \\
+\path{AUTH_LOGIN_LOCK_SECONDS} & 900 & Não & Duração do bloqueio temporário. \\
+\path{USAGE_ANALYTICS_ENABLED} & 1 & Não & Habilita a persistência minimizada dos eventos funcionais. \\
+\path{USAGE_RETENTION_DAYS} & 180 & Não & Prazo usado pela limpeza dos eventos de uso. \\
+\path{USAGE_RETENTION_INTERVAL_SECONDS} & 86400 & Não & Intervalo do serviço automático de retenção. \\
+\texttt{POSTGRES\_*} & Sem padrão comum & Sim & Backend e scripts; conexão com o banco. \\
+\path{PIPELINE_RUNS_DIR} & \path{backend/data/pipeline/runs} & Não & Orquestrador e API; raiz compartilhada das gerações e artefatos. \\
+\texttt{OPENAI\_API\_KEY} & Ausente & Não & Filtros e reranqueamentos opcionais. \\
+\texttt{OPENAI\_FILTER\_MODEL} & \texttt{gpt-4o-mini} & Não & Modelo usado nas integrações OpenAI. \\
+\path{PORTAL_TRANSPARENCIA_API_KEY} & Ausente & Para a importação avulsa & Credencial do Portal da Transparência, lida apenas do ambiente. \\
+\texttt{CONSULTA\_LLM\_RERANK} & 0 & Não & Habilita reranqueamento na consulta semântica. \\
+\texttt{CONSULTA\_RERANK\_ALPHA} & 0,9 & Não & Peso da similaridade vetorial no score híbrido. \\
+\path{INDICADORES_MIN_EMPENHOS} & 100 & Não & Suficiência da cobertura municipal. \\
+\path{SOBREPRECO_MIN_AMOSTRA} & 20 & Não & Quantidade mínima de valores válidos no grupo de referência. \\
+\path{SOBREPRECO_MIN_VALORES_DISTINTOS} & 4 & Não & Diversidade mínima para aplicar a regra IQR. \\
+\path{SOBREPRECO_IQR_MULTIPLIER} & 1,5 & Não & Multiplicador do IQR usado no limiar superior. \\
+\path{TRANSFORMERS_CACHE}, \path{HF_HOME} & Dependente do ambiente & Não & Diretórios de cache dos modelos. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Segredos não devem ser versionados no repositório. Sem
+\texttt{OPENAI\_API\_KEY}, as funcionalidades locais continuam disponíveis e o
+refinamento opcional por LLM deve permanecer desabilitado. A configuração de
+\texttt{CORS\_ORIGINS} deve ser específica para cada ambiente e restringir as
+origens autorizadas.
+
+O script \texttt{backend/get\_empenhos\_from\_api.py} exige a variável
+\path{PORTAL_TRANSPARENCIA_API_KEY}, sem valor padrão. A execução é recusada
+quando a variável não está definida, e seu valor não é incluído nos arquivos
+gerados ou nas mensagens de erro.
+
+\subsection{Ambientes}
+
+Recomenda-se separar:
+
+\begin{itemize}
+    \item desenvolvimento;
+    \item homologação;
+    \item demonstração;
+    \item produção.
+\end{itemize}
+
+Cada ambiente deve possuir:
+
+\begin{itemize}
+    \item credenciais próprias;
+    \item banco separado;
+    \item logs identificáveis;
+    \item política de atualização;
+    \item configuração documentada.
+\end{itemize}
+
+\subsection{Contêineres}
+
+O arquivo \texttt{deploy/docker-compose.yml} define quatro serviços:
+
+\begin{itemize}
+    \item \texttt{db}: imagem \texttt{ankane/pgvector:latest}, scripts SQL
+    montados como inicialização somente leitura, volume \texttt{db\_data} e
+    health check por \texttt{pg\_isready};
+    \item \texttt{backend}: Python 3.11, Uvicorn na porta interna 8000, volume
+    persistente do cache de modelos e \texttt{backend/data} montado com escrita
+    em \texttt{/app/data}, onde ficam os artefatos versionados do pipeline;
+    \item \texttt{usage-retention}: processo isolado que aplica a retenção da
+    telemetria no início e, por padrão, a cada 24 horas;
+    \item \texttt{frontend}: build Node 20 servido pelo Caddy 2, publicado na
+    porta 8080 do host e dependente do backend.
+\end{itemize}
+
+O Caddy serve a SPA sob \path{/nemesis}, redireciona o login e encaminha os
+prefixos \path{/nemesis/api}, \path{/nemesis/auth} e
+\path{/nemesis/admin} ao backend depois de remover apenas o prefixo
+\texttt{/nemesis}. \texttt{REACT\_APP\_API\_BASE\_URL} é incorporada ao
+frontend durante o build, enquanto \texttt{PUBLIC\_URL} é fixada em
+\texttt{/nemesis} no Dockerfile.
+
+A configuração versionada do Caddy escuta em \texttt{:80}; TLS automático não
+está habilitado. Os volumes \texttt{caddy\_data} e
+\texttt{caddy\_config} são persistentes, mas o Compose não define serviço de
+backup nem de execução dos processamentos em lote. O PostgreSQL não publica sua
+porta no host; os comandos do pipeline fornecidos pelo Compose são executados
+na rede interna, onde o banco é resolvido pelo hostname \texttt{db}.
+
+\subsection{Comandos operacionais básicos}
+
+O procedimento completo e canônico para uma implantação em máquina nova fica
+em \path{docs/DEPLOY.md}. Ele reúne preparação do ambiente e dos dados,
+bootstrap do administrador, primeira geração, HTTPS, testes de aceite, backup,
+atualização, rollback e diagnóstico. Os comandos abaixo resumem apenas a
+operação básica da composição.
+
+Partindo da raiz do repositório e com \texttt{deploy/.env} preenchido:
+
+\begin{lstlisting}[style=bashstyle]
+docker compose --env-file deploy/.env \
+  -f deploy/docker-compose.yml up --build -d
+
+docker compose --env-file deploy/.env \
+  -f deploy/docker-compose.yml ps
+
+docker compose --env-file deploy/.env \
+  -f deploy/docker-compose.yml logs backend frontend db
+
+curl http://localhost:8080/health
+\end{lstlisting}
+
+O Compose fixa \texttt{POSTGRES\_HOST=db} e
+\texttt{POSTGRES\_PORT=5432} para o backend, além de definir
+\texttt{PIPELINE\_RUNS\_DIR=/app/data/pipeline/runs}. O diretório
+\texttt{backend/data} é montado com escrita. Uma execução completa sem ativação
+automática pode ser iniciada na mesma rede do banco por:
+
+\begin{lstlisting}[style=bashstyle]
+docker compose --env-file deploy/.env \
+  -f deploy/docker-compose.yml run --rm backend \
+  python -m pipeline run \
+  --input /app/data/tce_large.parquet \
+  --anos 2020 --no-activate
+\end{lstlisting}
+
+O pipeline reconstrói a view materializada dentro do esquema da execução antes
+da validação e da ativação.
+
+Paradas, reconstruções e atualizações de dados devem ser precedidas por backup
+e verificação de espaço. A remoção de volumes não faz parte do procedimento
+normal, pois elimina o banco persistido.
+
+% =========================================================
+\section{Observabilidade e Auditoria Técnica}
+% =========================================================
+
+\subsection{Logs implementados}
+
+O middleware HTTP grava eventos JSON em
+\texttt{backend/logs/access.log}. O arquivo usa rotação ao atingir 5 MiB e
+mantém três cópias anteriores. Cada evento registra:
+
+\begin{itemize}
+    \item data e hora;
+    \item valor do cabeçalho \texttt{X-User}, ou \texttt{anonymous};
+    \item método e caminho da requisição;
+    \item duração em milissegundos;
+    \item código de status;
+    \item endereço IP e \textit{user agent}.
+\end{itemize}
+
+O campo \texttt{user} é preenchido a partir da identidade autenticada pelo
+backend; cabeçalhos de identidade fornecidos pelo cliente não são aceitos como
+fonte. Cada resposta recebe também um identificador UUID em
+\texttt{X-Request-ID}, incluído no evento. O middleware não registra
+parâmetros, versão do serviço nem detalhes de erros.
+
+\subsection{Acompanhamento funcional implementado}
+
+A tabela \path{public.usage_events} mantém uma trilha minimizada das ações
+primárias: login e logout, consultas semânticas, fracionamentos, painéis
+territoriais, sobrepreço, consistência descritiva e projeção 3D. O middleware
+registra usuário, instante, identificador da requisição, código fechado da
+funcionalidade e da ação, modelo da rota, método, status e duração. Chamadas
+auxiliares de CSRF, autocomplete, malha e metadados não são contabilizadas.
+Falhas de login são associadas à identidade literal \texttt{anonymous}, sem
+persistir o nome tentado ou o endereço de origem. A escrita ocorre como tarefa
+de fundo da resposta para não integrar o caminho crítico da funcionalidade.
+
+O painel em \path{/nemesis/admin/uso} e suas APIs exigem
+\path{admin.usage.read}, concedida somente ao papel \texttt{admin}. A coleta
+pode ser desativada por \path{USAGE_ANALYTICS_ENABLED=0}. Uma falha ao gravar
+telemetria é registrada no log e não altera a resposta funcional. Não são
+persistidos corpos, parâmetros, credenciais, cookies, tokens, textos
+pesquisados ou resultados analíticos.
+
+A retenção padrão é de 180 dias, configurável por
+\path{USAGE_RETENTION_DAYS}. O serviço \texttt{usage-retention} executa a
+limpeza automaticamente no intervalo definido por
+\path{USAGE_RETENTION_INTERVAL_SECONDS}. O comando
+\path{python cleanup_usage_events.py} apenas mostra a quantidade elegível;
+\path{--execute} confirma a remoção.
+
+O comando \path{python benchmark_usage_tracking.py} mede média, percentil 95 e
+máximo da persistência em PostgreSQL, falha quando o limite configurado é
+excedido e remove os eventos sintéticos ao terminar. Esse aceite deve ser
+executado no ambiente implantado após mudanças no banco ou na infraestrutura.
+
+\subsection{Cuidados com o conteúdo dos logs}
+
+Não devem registrar:
+
+\begin{itemize}
+    \item senhas;
+    \item tokens;
+    \item chaves de API;
+    \item dados pessoais desnecessários;
+    \item conteúdo sigiloso sem justificativa.
+\end{itemize}
+
+\subsection{Métricas planejadas}
+
+A aplicação não expõe atualmente métricas operacionais. São recomendadas:
+
+\begin{itemize}
+    \item latência por endpoint;
+    \item quantidade de consultas;
+    \item taxa de erro;
+    \item uso de CPU e memória;
+    \item tempo de busca vetorial;
+    \item tamanho da base;
+    \item quantidade de embeddings pendentes;
+    \item data da última atualização.
+\end{itemize}
+
+\subsection{Rastreabilidade operacional e analítica}
+
+O pipeline implementa a rastreabilidade das reconstruções em lote. Cada
+\texttt{run\_id} associa os resultados a:
+
+\begin{itemize}
+    \item modelo de embedding;
+    \item caminho, tamanho e SHA-256 da entrada;
+    \item hashes dos arquivos auxiliares;
+    \item parâmetros;
+    \item revisão e estado do repositório;
+    \item datas e estados das etapas e unidades;
+    \item checksums e contagens dos artefatos.
+\end{itemize}
+
+Essa trilha não identifica o operador que iniciou a execução, pois os comandos
+do pipeline ainda não persistem uma identidade de usuário. Consultas
+interativas também não recebem um identificador analítico que vincule usuário,
+parâmetros, geração ativa e resposta retornada. Esses dois vínculos permanecem
+como evolução de auditoria.
+
+% =========================================================
+\section{Segurança da Informação e Proteção de Dados}
+% =========================================================
+
+A implantação deve observar a LGPD e as normas institucionais de segurança.
+
+\subsection{Controles requeridos para produção}
+
+Os itens desta subseção representam requisitos institucionais e não uma lista
+de controles já comprovados na implantação atual.
+
+\begin{itemize}
+    \item criptografia em trânsito;
+    \item controle de acesso;
+    \item segmentação de rede;
+    \item backup;
+    \item gestão de vulnerabilidades;
+    \item atualização de dependências;
+    \item segregação de ambientes;
+    \item revisão de logs;
+    \item plano de resposta a incidentes.
+\end{itemize}
+
+\subsection{Dados pessoais}
+
+Embora grande parte da base possua natureza pública, podem existir identificadores pessoais e informações sujeitas a restrição.
+
+Deve-se:
+
+\begin{itemize}
+    \item minimizar o tratamento;
+    \item restringir acesso;
+    \item anonimizar ou pseudonimizar quando possível;
+    \item documentar a finalidade;
+    \item controlar exportações;
+    \item revisar os dados usados em demonstrações.
+\end{itemize}
+
+% =========================================================
+\section{Reprodutibilidade e Governança de Modelos}
+% =========================================================
+
+\subsection{Registro de versão}
+
+A tabela singleton \texttt{embedding\_model\_metadata}, presente em cada
+schema versionado, contém:
+
+\begin{itemize}
+    \item nome do modelo;
+    \item revisão ou hash;
+    \item dimensionalidade;
+    \item data de geração;
+    \item parâmetros de normalização;
+    \item origem da identidade e versão do contrato de metadados.
+\end{itemize}
+
+O hash do arquivo de entrada, a revisão do código, os parâmetros e as unidades
+processadas permanecem no manifesto e nas tabelas de controle do pipeline. A
+ativação concilia essas informações com a identidade registrada junto aos
+vetores. Observações comparativas de qualidade permanecem como evolução de
+governança.
+
+\subsection{Atualização de embeddings}
+
+Uma alteração de modelo exige:
+
+\begin{enumerate}
+    \item criação de versão nova;
+    \item geração em ambiente de teste;
+    \item comparação de qualidade;
+    \item validação técnica;
+    \item reprocessamento controlado;
+    \item reconstrução de índices;
+    \item atualização da documentação.
+\end{enumerate}
+
+Não se recomenda substituir silenciosamente os embeddings existentes.
+
+\subsection{Parâmetros analíticos}
+
+Parâmetros como limiar semântico, janela temporal, tamanho mínimo de grupo e multiplicador do IQR devem ser:
+
+\begin{itemize}
+    \item externalizados;
+    \item versionados;
+    \item documentados;
+    \item calibrados com dados reais;
+    \item revisados por especialistas.
+\end{itemize}
+
+% =========================================================
+\section{Testes e Validação}
+% =========================================================
+
+\subsection{Cobertura automatizada atual}
+
+O backend possui vinte e oito módulos de teste:
+
+\begin{itemize}
+    \item \texttt{test\_generate\_embeddings.py}: precedência da CLI, dimensão,
+    vetores inválidos, geração incremental, legado, incompatibilidade de modelo,
+    concorrência e projeções ausentes;
+    \item \texttt{test\_analisar\_tokens\_historicos.py}: limites, tokens
+    especiais, vazios, anos, prefixo, leitura em lotes e snapshot somente
+    leitura;
+    \item \texttt{test\_filtro\_natureza.py}: política, diagnóstico,
+    \textit{dry-run}, substituição dos resultados, rollback e normalização SQL;
+    \item \texttt{test\_indicadores\_geograficos.py}: associação municipal,
+    agregação, filtros, detalhamento, período, escalas e variação anual;
+    \item \texttt{test\_application\_resources.py}: criação única e descarte do
+    engine, publicação dos recursos no estado da aplicação e limpeza em falhas;
+    \item \texttt{test\_sobrepreco\_dependencies.py}: reutilização do engine,
+    injeção do modelo, suficiência da amostra, diversidade, dispersão nula,
+    multiplicador e validação dos parâmetros do endpoint;
+    \item \texttt{test\_auto\_filling.py}: contrato dos tipos, comprimentos
+    mínimos, normalização, limite da resposta e consulta trigram;
+    \item \texttt{test\_semantic\_search.py}: precedência dos filtros sobre o
+    limite vetorial, busca relacional sem histórico, limiar, ordenação e caso
+    de regressão com mais de 200 vizinhos externos ao recorte;
+    \item \texttt{test\_generate\_distances.py}: cálculo da metade superior,
+    chaves estáveis, reconstrução e checkpoints por grupo;
+    \item \texttt{test\_generation\_routing.py}: resolução da geração ativa,
+    exigência de geração ativa, caminhos relativos e rejeição de travessia;
+    \item \texttt{test\_load\_empenhos\_component.py}: schema de destino,
+    injeção do engine, falha, confirmação e retomada dos lotes;
+    \item \texttt{test\_pipeline\_orchestrator.py}: manifesto, staging, trava,
+    etapas, ativação, rollback, retenção e retomada;
+    \item \texttt{test\_pipeline\_validation.py}: conciliação de banco,
+    checkpoints e artefatos;
+    \item \texttt{test\_variabilidade\_geografica.py}: ponderação por pares,
+    cobertura, associação municipal e persistência do consolidado;
+    \item \texttt{test\_variabilidade\_geografica\_api.py}: contrato
+    municipal, métricas e snapshot da geração ativa;
+    \item \texttt{test\_variabilidade\_cache.py}: identidade do modelo,
+    fingerprints de entrada, reutilização entre gerações e persistência do
+    cache compartilhado;
+    \item \texttt{test\_sobrepreco\_geografico.py}: suficiência, limiar,
+    associação municipal e conciliação do consolidado;
+    \item \texttt{test\_sobrepreco\_geografico\_api.py}: denominadores,
+    municípios sem dados, snapshot e semântica não conclusiva;
+    \item \texttt{test\_benchmark\_sobrepreco.py}: execução somente leitura,
+    métricas, percentis, plano, validação dos anos e publicação atômica do
+    relatório;
+    \item \texttt{test\_auth\_security.py}: configuração por ambiente,
+    sessões opacas, CSRF, ausência de sessão, limitação de login,
+    sanitização da auditoria e revogação transacional;
+    \item \texttt{test\_bootstrap\_admin.py}: validação das credenciais,
+    criação exclusiva do primeiro administrador e ausência de senha em texto
+    simples nos parâmetros persistidos;
+    \item \texttt{test\_get\_empenhos\_from\_api.py}: configuração externa,
+    validação de entrada, timeout, erros HTTP sem vazamento e escrita do CSV;
+    \item \texttt{test\_no\_hardcoded\_secrets.py}: ausência de atribuições
+    literais de credenciais nos arquivos versionados;
+    \item \texttt{test\_pipeline\_acceptance\_postgres.py}: preservação da
+    geração ativa em falha, concorrência real, ativação, rollback, arquivo,
+    resposta da rota e rastreabilidade.
+    \item \texttt{test\_visualizacao3d.py}: limites de paginação, recortes
+    vazios, escala global, variância nula, projeções inválidas, ordenação e
+    parâmetros SQL.
+    \item \texttt{test\_openapi\_documentation.py}: metadados, cobertura das
+    operações, tags, exemplos, cookie de sessão, CSRF, respostas comuns,
+    prefixo público e sincronização do contrato versionado.
+    \item \texttt{test\_usage\_analytics.py}: catálogo fechado de eventos,
+    minimização, tolerância a falhas, filtros parametrizados, período e
+    concessão exclusiva da permissão administrativa.
+    \item \texttt{test\_usage\_analytics\_postgres.py}: fluxo real de login,
+    registro de uso, leitura do painel pelo administrador e recusa com HTTP 403
+    para um perfil avaliador.
+\end{itemize}
+
+Alguns testes de integração com PostgreSQL ou tokenizer real são condicionados
+por variáveis de ambiente e não executam na configuração unitária padrão. O
+frontend possui testes do fluxo de sessão e CSRF e do roteamento principal,
+incluindo a presença da navegação nas rotas internas e sua ausência no login.
+O contexto de idioma também verifica o padrão em português e a preservação da
+preferência explícita do usuário.
+
+Não há cobertura automatizada significativa para concorrência real dos bloqueios de login,
+reranqueamento e integração LLM do sobrepreço, variabilidade interativa,
+interação completa da projeção 3D e do autocomplete no navegador ou Caddy. A API de
+fracionamentos e o Compose possuem verificações focadas no pipeline, mas não
+uma suíte funcional completa.
+
+\subsection{Testes unitários planejados}
+
+Devem cobrir:
+
+\begin{itemize}
+    \item validação de parâmetros;
+    \item transformação de texto em embedding;
+    \item cálculo de similaridade;
+    \item estatísticas;
+    \item regras de acesso;
+    \item serialização de respostas.
+\end{itemize}
+
+\subsection{Testes de integração planejados}
+
+Os testes do pipeline que exigem PostgreSQL são habilitados por
+\texttt{NEMESIS\_TEST\_POSTGRES=1}. No Compose, o conjunto de aceite pode ser
+executado por:
+
+\begin{lstlisting}[style=bashstyle]
+docker compose --env-file deploy/.env \
+  -f deploy/docker-compose.yml run --rm \
+  -e NEMESIS_TEST_POSTGRES=1 backend \
+  python -m unittest tests.test_pipeline_acceptance_postgres -v
+\end{lstlisting}
+
+Os testes temporários removem suas execuções e artefatos ao final. Além dessa
+cobertura implementada, uma suíte integrada mais ampla ainda deve verificar:
+
+\begin{itemize}
+    \item comunicação frontend-backend;
+    \item acesso ao PostgreSQL;
+    \item consultas vetoriais;
+    \item autenticação;
+    \item consistência dos filtros;
+    \item comportamento em falhas.
+\end{itemize}
+
+\subsection{Testes de desempenho planejados}
+
+Cenários mínimos:
+
+\begin{itemize}
+    \item consulta sem filtro;
+    \item consulta com filtro por ano e ente;
+    \item múltiplos usuários simultâneos;
+    \item atualização de índice;
+    \item carga de embeddings;
+    \item recuperação de grupos grandes.
+\end{itemize}
+
+\subsection{Validação analítica}
+
+A validação deve ser conduzida com auditores e especialistas do domínio, avaliando:
+
+\begin{itemize}
+    \item relevância dos resultados;
+    \item falsos positivos;
+    \item falsos negativos;
+    \item clareza da interface;
+    \item utilidade para priorização;
+    \item tempo economizado;
+    \item adequação dos parâmetros.
+\end{itemize}
+
+% =========================================================
+\section{Limitações Técnicas}
+% =========================================================
+
+\begin{itemize}
+    \item a qualidade dos embeddings depende da qualidade textual;
+    \item similaridade não garante equivalência técnica;
+    \item a pontuação chamada \texttt{distance} na consulta semântica é uma
+    transformação de similaridade diferente daquela usada no sobrepreço;
+    \item a dimensão dos embeddings permanece fixada em 384;
+    \item filtros excessivamente amplos podem gerar grupos heterogêneos;
+    \item limiares estatísticos não incorporam todas as variáveis de mercado;
+    \item índices aproximados podem alterar a recuperação;
+    \item mudanças de modelo afetam comparabilidade histórica;
+    \item pré-processamentos precisam ser atualizados quando novos dados chegam;
+    \item a ferramenta ainda requer validação completa em produção.
+\end{itemize}
+
+% =========================================================
+\section{Plano de Evolução Técnica}
+% =========================================================
+
+\begin{enumerate}
+    \item consolidar ambiente de homologação;
+    \item ampliar a avaliação comparativa e as observações de qualidade dos
+    modelos de embeddings;
+    \item padronizar nomes e fórmulas das pontuações de similaridade;
+    \item revisar índices do \texttt{pgvector};
+    \item automatizar ingestão incremental;
+    \item implementar métricas e alertas operacionais;
+    \item fortalecer testes automatizados;
+    \item integrar identidade institucional;
+    \item validar parâmetros com auditores;
+    \item preparar implantação controlada em produção.
+\end{enumerate}
+
+% =========================================================
+\section{Glossário de Siglas e Termos}
+% =========================================================
+
+\begin{longtable}{p{0.20\textwidth}p{0.70\textwidth}}
+\toprule
+\textbf{Termo} & \textbf{Significado neste documento} \\
+\midrule
+GND & Grupo de Natureza da Despesa. \\
+IBGE & Instituto Brasileiro de Geografia e Estatística. \\
+IQR & Intervalo interquartil, diferença entre o terceiro e o primeiro quartil. \\
+KNN & Busca pelos $k$ vizinhos mais próximos. \\
+LLM & Modelo de linguagem de grande porte usado em filtros opcionais. \\
+NEMESIS & Notas de EMPenho com Estratégia Semântica e Inteligência de Sistemas. \\
+RBAC & Controle de acesso baseado em papéis. \\
+SIGFIS & Sistema Integrado de Gestão Fiscal do TCE-RJ. \\
+SPA & Aplicação web de página única. \\
+TCE-RJ & Tribunal de Contas do Estado do Rio de Janeiro. \\
+\bottomrule
+\end{longtable}
+
+% =========================================================
+\section{Conclusão}
+% =========================================================
+
+A arquitetura do NEMESIS combina tecnologias abertas, processamento de linguagem natural, persistência vetorial e análise estatística em uma plataforma modular para fiscalização da despesa pública.
+
+A separação entre dados administrativos, representações semânticas, serviços analíticos e interface favorece escalabilidade, manutenção e reprodutibilidade.
+
+Os algoritmos foram estruturados para produzir sinais interpretáveis, não decisões automáticas. A implantação institucional deve preservar esse princípio, garantindo supervisão humana, controle de acesso, rastreabilidade e governança das versões.
+
+% =========================================================
+\section*{Referências Técnicas}
+% =========================================================
+
+\begin{itemize}
+    \item PostgreSQL. Sistema gerenciador de banco de dados relacional.
+    \item pgvector. Extensão para armazenamento e busca de vetores no PostgreSQL.
+    \item FastAPI. Framework Python para construção de APIs.
+    \item React. Biblioteca para construção de interfaces web.
+    \item SentenceTransformers. Biblioteca para representação semântica de sentenças.
+    \item IBGE. Malha Municipal Digital 2025 do Estado do Rio de Janeiro.
+    \item TCE-RJ. Manual de Operação do SIGFIS e Anexos, versão 2026.
+    \item NetworkX. Biblioteca para construção e análise de grafos.
+    \item scikit-learn. Biblioteca usada em similaridade e padronização.
+    \item BRASIL. Lei nº 13.709/2018 -- Lei Geral de Proteção de Dados Pessoais.
+    \item BRASIL. Lei nº 14.133/2021 -- Lei de Licitações e Contratos Administrativos.
+\end{itemize}
+
+\end{document}

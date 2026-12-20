@@ -1,0 +1,1429 @@
+
+\documentclass[12pt,a4paper]{article}
+
+% ---------------------------------------------------------
+% Compatibilidade com pdfLaTeX
+% ---------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[portuguese]{babel}
+\usepackage{microtype}
+\emergencystretch=2em
+
+% ---------------------------------------------------------
+% Layout
+% ---------------------------------------------------------
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{xparse}
+
+% ---------------------------------------------------------
+% Cores e caixas
+% ---------------------------------------------------------
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\definecolor{techblue}{HTML}{004C99}
+\definecolor{techlight}{HTML}{E6F0FA}
+\definecolor{techgray}{HTML}{444444}
+\definecolor{techaccent}{HTML}{0099CC}
+\definecolor{lightgray}{HTML}{F4F6F8}
+\definecolor{softyellow}{HTML}{FFF8E1}
+
+\newtcolorbox{infobox}{
+  colback=techlight,
+  colframe=techblue,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+}
+
+\newtcolorbox{warningbox}{
+  colback=softyellow,
+  colframe=techgray,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+}
+
+\newtcolorbox{tipbox}{
+  colback=lightgray,
+  colframe=techaccent,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+}
+
+% ---------------------------------------------------------
+% Links
+% ---------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=techblue,
+    urlcolor=techblue,
+    citecolor=techblue
+}
+
+% ---------------------------------------------------------
+% Metadados e listas
+% ---------------------------------------------------------
+\setlength{\parskip}{8pt}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=18pt}
+\setlist[enumerate]{leftmargin=22pt}
+\renewcommand{\arraystretch}{1.18}
+
+% ---------------------------------------------------------
+% Capturas de tela
+% ---------------------------------------------------------
+% Mantenha verdadeiro durante a preparação do manual. Quando uma imagem ainda
+% não existir, o PDF exibirá o nome esperado e a finalidade da captura.
+\newif\ifmostrarplaceholders
+\mostrarplaceholderstrue
+
+\NewDocumentCommand{\safeimage}{O{\textwidth} m m}{%
+  \IfFileExists{#2}{%
+    \includegraphics[width=#1]{#2}%
+  }{%
+    \IfFileExists{docs/manuais/#2}{%
+      \includegraphics[width=#1]{docs/manuais/#2}%
+    }{%
+      \ifmostrarplaceholders
+        \begin{tcolorbox}[
+          width=#1,
+          colback=lightgray,
+          colframe=techgray,
+          arc=2pt,
+          height=6.2cm,
+          valign=center,
+          halign=center
+        ]
+          \textbf{Captura de tela pendente}\\[6pt]
+          Arquivo esperado: \texttt{\detokenize{#2}}\\[6pt]
+          \small #3
+        \end{tcolorbox}%
+      \else
+        \begin{tcolorbox}[width=#1,colback=lightgray,colframe=techgray,arc=2pt]
+          \small\textit{Captura omitida nesta edição: #3}
+        \end{tcolorbox}%
+      \fi
+    }%
+  }%
+}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+
+% =========================================================
+% CAPA
+% =========================================================
+\begin{titlepage}
+    \centering
+
+    \vspace*{1.5cm}
+
+    {\Huge\bfseries\color{techblue} NEMESIS}\\[12pt]
+
+    {\Large\bfseries\color{techaccent}
+    Notas de EMPenho com Estratégia Semântica e Inteligência de Sistemas}\\[18pt]
+
+    {\Large\bfseries Manual do Usuário}\\[8pt]
+
+    {\large Versão 1.0}\\[6pt]
+    {\normalsize Referência: revisão \texttt{8fb0e0c} do NEMESIS}\\[22pt]
+
+    \vfill
+
+    \begin{infobox}
+    \centering
+    \textbf{Instituição responsável}\\
+    Centro Federal de Educação Tecnológica Celso Suckow da Fonseca -- Cefet/RJ
+
+    \medskip
+    \textbf{Parceiro institucional}\\
+    Tribunal de Contas do Estado do Rio de Janeiro -- TCE-RJ
+
+    \medskip
+    \textbf{Finalidade}\\
+    Apoio à busca, triagem, priorização e investigação preliminar de notas de empenho.
+    \end{infobox}
+
+    \vfill
+
+    {\large Rio de Janeiro}\\
+    {\large Setembro de 2026}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% =========================================================
+\section{Apresentação}
+% =========================================================
+
+Este manual apresenta o uso da plataforma NEMESIS, uma aplicação web desenvolvida para apoiar auditores e equipes técnicas na análise semântica de notas de empenho.
+
+A solução disponibiliza funcionalidades para:
+
+\begin{itemize}
+    \item localizar empenhos semanticamente semelhantes;
+    \item explorar grupos de despesas potencialmente relacionadas;
+    \item examinar padrões compatíveis com fracionamento indevido;
+    \item comparar valores de itens semanticamente equivalentes;
+    \item priorizar possíveis situações de sobrepreço;
+    \item avaliar a consistência descritiva de registros administrativos;
+    \item inspecionar dados e visualizações de apoio.
+\end{itemize}
+
+\begin{warningbox}
+\textbf{Importante}
+
+O NEMESIS é um instrumento de apoio à decisão. Os resultados produzidos têm natureza indiciária e não representam conclusão automática sobre regularidade ou irregularidade. Toda sinalização deve ser validada por profissional competente, considerando o contexto administrativo, documental, técnico e jurídico.
+\end{warningbox}
+
+% =========================================================
+\section{Público-Alvo e Pré-Requisitos}
+% =========================================================
+
+O sistema foi concebido para:
+
+\begin{itemize}
+    \item auditores de controle externo;
+    \item analistas de dados;
+    \item servidores envolvidos em planejamento de auditorias;
+    \item equipes responsáveis por fiscalização da execução orçamentária;
+    \item pesquisadores autorizados em ambientes de validação.
+\end{itemize}
+
+Para utilizar a plataforma, o usuário precisa de:
+
+\begin{itemize}
+    \item navegador web atualizado;
+    \item acesso à rede ou ao ambiente institucional em que o sistema estiver hospedado;
+    \item credenciais válidas;
+    \item autorização compatível com o perfil de acesso.
+\end{itemize}
+
+% =========================================================
+\section{Acesso ao Sistema}
+% =========================================================
+
+\subsection{Endereço}
+
+O endereço da aplicação deve ser informado pela equipe responsável pela implantação. Em ambientes de demonstração ou homologação, esse endereço pode ser diferente do utilizado em produção.
+
+\subsection{Autenticação}
+
+Ao acessar a plataforma, o usuário será direcionado à tela de autenticação. Deve informar:
+
+\begin{itemize}
+    \item nome de usuário;
+    \item senha.
+\end{itemize}
+
+O botão com o ícone de olho, localizado no campo de senha, permite alternar
+temporariamente entre a exibição e a ocultação dos caracteres digitados.
+
+A Figura~\ref{fig:login} identifica os dois campos de credenciais, o controle
+de exibição da senha e o botão usado para iniciar a sessão.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/login.png}{Tela de autenticação do NEMESIS, com os campos de usuário e senha, controle de exibição da senha e botão de entrada.}
+\caption{Tela de autenticação.}
+\label{fig:login}
+\end{figure}
+
+Depois da autenticação, o sistema consulta as permissões associadas ao usuário.
+Os atalhos da tela inicial e o acesso a cada rota são liberados conforme essas
+permissões. Se o usuário tentar abrir um módulo para o qual não possui acesso,
+será encaminhado à tela de permissão insuficiente.
+
+Ao carregar a aplicação, se a sessão armazenada no navegador não puder ser
+validada, o sistema remove a credencial local e solicita nova autenticação.
+
+
+\begin{tipbox}
+Não compartilhe credenciais. Em caso de suspeita de acesso indevido, comunique imediatamente à equipe responsável pelo sistema.
+\end{tipbox}
+
+\subsection{Menu da sessão}
+
+O ícone de usuário, no canto superior direito, abre o menu da sessão. Nele é
+possível:
+
+\begin{itemize}
+    \item consultar o nome e o estado de autenticação do perfil;
+    \item abrir a página externa de ajuda e documentação;
+    \item alternar a interface entre português e inglês;
+    \item selecionar \textbf{Desconectar} para encerrar a sessão no navegador.
+\end{itemize}
+
+O perfil mostrado nesse menu é informativo. A alteração de senha, estado e
+papéis de acesso é realizada por um administrador.
+
+% =========================================================
+\section{Tela Inicial}
+% =========================================================
+
+Após a autenticação, o usuário é direcionado à tela inicial da plataforma. Essa tela apresenta:
+
+\begin{itemize}
+    \item finalidade do NEMESIS;
+    \item resumo das funcionalidades disponíveis;
+    \item atalhos para os módulos;
+    \item uma breve apresentação da plataforma;
+    \item somente os atalhos permitidos para o perfil autenticado.
+\end{itemize}
+
+Além de concentrar a navegação, a tela inicial contextualiza o NEMESIS como
+ferramenta institucional de apoio à fiscalização da execução orçamentária. Essa
+apresentação permite que usuários em primeiro acesso reconheçam o escopo
+analítico da solução antes de interagir com os dados.
+
+A Figura~\ref{fig:landing} mostra a organização da tela inicial em cartões. O
+usuário deve selecionar o cartão correspondente à tarefa que deseja executar;
+cartões sem permissão não são exibidos.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/landing_page.png}{Tela inicial da plataforma, com apresentação e cartões dos módulos autorizados.}
+\caption{Tela inicial do NEMESIS.}
+\label{fig:landing}
+\end{figure}
+
+
+A navegação principal pode incluir os seguintes módulos, conforme as
+permissões recebidas pelo usuário:
+
+\begin{enumerate}
+    \item Consulta semântica;
+    \item Fracionamentos;
+    \item Indicadores geográficos;
+    \item Sobrepreço;
+    \item Consistência descritiva;
+    \item Administração de usuários, quando disponível ao perfil;
+    \item Uso do sistema, disponível ao perfil administrador.
+\end{enumerate}
+
+% =========================================================
+\section{Administração de Usuários}
+% =========================================================
+
+O módulo de Administração aparece somente para perfis com a permissão de
+gerenciar usuários. A tela apresenta a lista de contas, seus estados e os papéis
+associados.
+
+\subsection{Criar uma conta}
+
+\begin{enumerate}
+    \item Informe um nome de usuário e uma senha inicial.
+    \item Selecione os papéis necessários entre as opções cadastradas no sistema.
+    \item Clique em \textbf{Criar usuário}.
+\end{enumerate}
+
+Nome e senha são obrigatórios. Depois da criação, confirme se a conta aparece
+na lista e se recebeu os papéis pretendidos.
+
+\subsection{Editar uma conta}
+
+Clique em \textbf{Editar} na linha do usuário. A janela permite alterar os
+papéis, marcar a conta como ativa ou inativa e definir uma nova senha. Deixe o
+campo de nova senha vazio quando quiser preservar a senha atual. Clique em
+\textbf{Salvar} para aplicar as alterações.
+
+Desativar uma conta impede novas autenticações. A atribuição de papéis deve
+seguir o princípio do menor privilégio e as normas da instituição.
+
+% =========================================================
+\section{Acompanhamento do Uso do Sistema}
+% =========================================================
+
+O perfil administrador possui acesso ao módulo \textbf{Uso do sistema}. O
+painel permite acompanhar, por período:
+
+\begin{itemize}
+    \item quantidade de eventos e de usuários ativos;
+    \item acessos bem-sucedidos;
+    \item funcionalidades utilizadas;
+    \item tempo médio e respostas com erro;
+    \item atividade diária e eventos recentes;
+    \item recortes por usuário, funcionalidade e resultado.
+\end{itemize}
+
+O acompanhamento mede adoção e comportamento operacional da aplicação. Ele não
+avalia o desempenho profissional do usuário nem registra o conteúdo das
+análises. Senhas, cookies, tokens, corpos de requisição, textos pesquisados e
+resultados analíticos não são armazenados nessa trilha.
+Tentativas de login malsucedidas são contabilizadas como \texttt{anonymous}; o
+nome informado na tentativa e o endereço de origem não integram o evento de
+uso.
+
+\begin{warningbox}
+Contas compartilhadas permitem atribuir o uso apenas à conta, não à pessoa que
+realizou a ação. Para acompanhamento individual, cada auditor deve receber uma
+conta própria e intransferível.
+\end{warningbox}
+
+% =========================================================
+\section{Consulta Semântica de Empenhos}
+% =========================================================
+
+\subsection{Finalidade}
+
+A consulta semântica é indicada quando o auditor deseja localizar empenhos relacionados a determinado objeto, serviço ou padrão de gasto, mesmo que as descrições sejam diferentes.
+
+Diferentemente de uma busca literal, o sistema considera o significado aproximado do texto informado.
+
+Para isso, a descrição da consulta e os históricos dos empenhos são
+representados numericamente por meio de embeddings. Essa representação permite
+recuperar registros conceitualmente próximos mesmo quando empregam abreviações,
+vocabulário distinto ou outras variações de redação. Os filtros administrativos
+atuam em conjunto com essa busca para manter os resultados no contexto
+institucional definido pelo usuário.
+
+\subsection{Filtros disponíveis}
+
+Na revisão de referência, estão disponíveis os seguintes campos:
+
+\begin{itemize}
+    \item município ou ente;
+    \item jurisdicionado ou unidade administrativa;
+    \item elemento da despesa;
+    \item credor;
+    \item trecho do histórico ou descrição textual do objeto.
+\end{itemize}
+
+Município e jurisdicionado são seleções encadeadas: primeiro escolha o
+município e depois a unidade correspondente. Elemento da despesa e credor usam
+sugestões de preenchimento. Digite ao menos dois caracteres para pesquisar um
+elemento da despesa e três para pesquisar um credor. A lista mostra no máximo
+cinco opções e é atualizada enquanto o texto é digitado. É necessário informar
+pelo menos um filtro ou um trecho do histórico para executar a consulta.
+
+A Figura~\ref{fig:consulta-filtros} mostra a área de parâmetros. Observe a
+dependência entre município e jurisdicionado e o campo de histórico usado como
+consulta semântica.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/consulta_empenhos_filtros.png}{Tela da consulta semântica com os filtros de município, jurisdicionado, elemento da despesa, credor e histórico.}
+\caption{Filtros da consulta semântica.}
+\label{fig:consulta-filtros}
+\end{figure}
+
+
+\subsection{Como realizar uma consulta}
+
+\begin{enumerate}
+    \item Selecione os filtros administrativos relevantes.
+    \item Digite uma descrição representativa do objeto investigado.
+    \item Evite textos excessivamente genéricos.
+    \item Clique em \textbf{Consultar empenhos}.
+    \item Aguarde o carregamento dos resultados.
+\end{enumerate}
+
+\begin{tipbox}
+\textbf{Exemplo}
+
+Em vez de pesquisar apenas ``manutenção'', utilize uma descrição mais específica, como ``serviço de manutenção preventiva de veículos oficiais''.
+\end{tipbox}
+
+\subsection{Interpretação dos resultados}
+
+Os registros podem ser apresentados em ordem de similaridade e conter:
+
+\begin{itemize}
+    \item identificador do empenho;
+    \item ente e unidade;
+    \item credor;
+    \item data;
+    \item valor empenhado;
+    \item elemento da despesa;
+    \item histórico textual;
+    \item medida de similaridade.
+\end{itemize}
+
+A Figura~\ref{fig:consulta-resultados} exemplifica os cartões retornados. Leia o
+escore junto com o histórico e os metadados do empenho antes de decidir se o
+registro é relevante para a análise.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/consulta_empenhos_resultados.png}{Resultados da consulta semântica apresentados em cartões e ordenados pelo escore.}
+\caption{Resultados da consulta semântica.}
+\label{fig:consulta-resultados}
+\end{figure}
+
+
+Uma similaridade alta indica proximidade semântica, não identidade completa entre os objetos. O usuário deve conferir o histórico integral e os demais atributos.
+
+Os resultados são ordenados do maior para o menor escore e exibidos em páginas
+de dez registros. Use a barra de paginação para percorrer a lista e
+\textbf{Limpar painel} para descartar o resultado atual antes de uma nova
+análise. O escore exibido é uma medida de relevância da consulta; ele não deve
+ser interpretado como probabilidade de irregularidade.
+
+% =========================================================
+\section{Módulo de Fracionamentos}
+% =========================================================
+
+\subsection{Finalidade}
+
+O módulo de Fracionamentos apoia a identificação de grupos de empenhos que, analisados em conjunto, podem indicar subdivisão indevida de despesas.
+
+O sistema considera relações entre registros, e não apenas características isoladas.
+
+A análise segue um fluxo progressivo: o auditor define o recorte institucional
+e temporal, compara os grupos identificados, abre o agrupamento que merece
+atenção e, por fim, inspeciona os empenhos individuais. Essa sequência reduz a
+necessidade de examinar registros isolados sem contexto.
+
+O fracionamento indevido deve ser avaliado conforme a legislação aplicável e o
+contexto da contratação. A proximidade semântica, temporal ou financeira entre
+empenhos constitui apenas um sinal para investigação. Cabe ao auditor verificar
+se os registros correspondem a uma necessidade previsível e homogênea, se
+existem justificativas administrativas e se o planejamento e o procedimento de
+contratação foram adequados.
+
+\subsection{Configuração da análise}
+
+O usuário deve definir:
+
+\begin{itemize}
+    \item município ou ente;
+    \item jurisdicionado ou unidade;
+    \item exercício financeiro entre 2018 e 2021.
+\end{itemize}
+
+A Figura~\ref{fig:frac-config} mostra a sequência dos três campos. O botão de
+consulta permanece desabilitado enquanto alguma seleção obrigatória estiver
+pendente.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/analise_fracionamentos_filtros.png}{Tela de configuração com seletores de município, jurisdicionado e exercício.}
+\caption{Configuração da análise de fracionamento.}
+\label{fig:frac-config}
+\end{figure}
+
+Após preencher os campos, clique em \texttt{Consultar fracionamentos}.
+
+\subsection{Lista de grupos identificados}
+
+A tela de resultados apresenta grupos de empenhos semanticamente relacionados.
+
+Cada linha pode incluir:
+
+\begin{itemize}
+    \item identificador do grupo;
+    \item número de empenhos;
+    \item similaridade mínima e máxima;
+    \item valor médio;
+    \item valor total estimado do grupo.
+\end{itemize}
+
+A Figura~\ref{fig:frac-grupos} destaca o identificador clicável e as colunas de
+triagem. Clique em um cabeçalho para ordenar a tabela ou no identificador para
+abrir os empenhos do grupo.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/frac_grupos.png}{Lista de grupos com identificador, tamanho, similaridades e valores.}
+\caption{Lista de grupos identificados.}
+\label{fig:frac-grupos}
+\end{figure}
+
+As colunas podem ser ordenadas para priorizar:
+
+\begin{itemize}
+    \item grupos maiores;
+    \item grupos semanticamente mais coesos;
+    \item grupos com maior valor agregado.
+\end{itemize}
+
+Como orientação inicial, grupos numerosos, semanticamente coesos, concentrados
+em período curto ou com valor agregado elevado podem receber prioridade. Essa
+ordenação serve à triagem e não atribui, por si só, maior gravidade jurídica ao
+grupo.
+
+\subsection{Detalhamento do grupo}
+
+Ao clicar no identificador de um grupo, o sistema apresenta:
+
+\begin{itemize}
+    \item resumo do grupo;
+    \item lista completa dos empenhos;
+    \item datas;
+    \item valores;
+    \item históricos;
+    \item gráficos de apoio.
+\end{itemize}
+
+Essa tela reúne análise quantitativa e leitura qualitativa. Os metadados
+dimensionam o agrupamento; a tabela permite comparar datas, valores e históricos;
+e os gráficos ajudam a reconhecer concentração temporal, evolução acumulada e
+composição orçamentária. O usuário deve interpretar esses elementos de forma
+conjunta.
+
+A Figura~\ref{fig:frac-detalhe} mostra a tabela de empenhos e a área reservada
+aos gráficos. O identificador de cada empenho funciona como acesso ao respectivo
+modal de detalhe.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/analise_fracionamentos_grupo.png}{Detalhamento de um grupo com tabela de empenhos e visualizações de apoio.}
+\caption{Detalhamento de um grupo.}
+\label{fig:frac-detalhe}
+\end{figure}
+
+
+\subsection{Inspeção individual do empenho}
+
+O usuário pode abrir um registro específico para visualizar:
+
+\begin{itemize}
+    \item identificador;
+    \item ente;
+    \item unidade;
+    \item exercício;
+    \item credor;
+    \item elemento da despesa;
+    \item data;
+    \item valor;
+    \item histórico completo.
+\end{itemize}
+
+A Figura~\ref{fig:frac-empenho} mostra a disposição desses campos no modal. O
+histórico deve ser lido integralmente e comparado com os demais registros do
+grupo.
+
+\begin{figure}[H]
+\centering
+\safeimage[0.92\textwidth]{figuras/analise_fracionamentos_grupo_detalhes_empenho.png}{Janela modal com ano, data, município, jurisdicionado, elemento, credor, valor e histórico do empenho.}
+\caption{Inspeção detalhada de um empenho.}
+\label{fig:frac-empenho}
+\end{figure}
+
+O modal não apresenta, nesta versão, dados de contrato, licitação ou do
+processo administrativo. Essas informações devem ser consultadas nas fontes
+institucionais apropriadas durante a validação do indício.
+
+
+\subsection{Gráficos de apoio}
+
+\subsubsection{Evolução temporal}
+
+O gráfico temporal ajuda a identificar:
+
+\begin{itemize}
+    \item emissões concentradas;
+    \item repetição em curtos intervalos;
+    \item crescimento acumulado;
+    \item padrões recorrentes.
+\end{itemize}
+
+Na Figura~\ref{fig:frac-tempo}, as linhas contínuas representam valores diários
+por elemento. As séries acumuladas ficam disponíveis na legenda e podem ser
+ativadas para acompanhar o crescimento do valor ao longo do período.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/frac_evolucao.png}{Gráfico de linhas com valores diários e séries acumuladas por elemento da despesa.}
+\caption{Evolução temporal dos empenhos.}
+\label{fig:frac-tempo}
+\end{figure}
+
+
+\subsubsection{Composição por elemento da despesa}
+
+O gráfico de setores distribui o valor do grupo entre os elementos da despesa
+presentes nos empenhos. As cores identificam cada elemento e os rótulos mostram
+sua participação percentual.
+
+A Figura~\ref{fig:frac-elemento} permite reconhecer rapidamente quais elementos
+concentram a maior parcela do valor do grupo.
+
+\begin{figure}[H]
+\centering
+\safeimage[0.78\textwidth]{figuras/frac_pizza.png}{Gráfico de setores com a participação de cada elemento da despesa no valor do grupo.}
+\caption{Composição por elemento da despesa.}
+\label{fig:frac-elemento}
+\end{figure}
+
+\subsubsection{Distribuição dos valores}
+
+O gráfico de barras agrupa valores iguais por elemento da despesa e mostra sua
+frequência. Ele ajuda a reconhecer repetições, concentrações e valores pouco
+comuns dentro do grupo.
+
+A Figura~\ref{fig:frac-distribuicao} deve ser lida pelo valor no eixo horizontal
+e pela frequência no eixo vertical. As cores mantêm a identificação dos
+elementos usada nos demais gráficos.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/frac_distribuicao.png}{Gráfico de barras da frequência dos valores por elemento da despesa.}
+\caption{Distribuição dos valores.}
+\label{fig:frac-distribuicao}
+\end{figure}
+
+\subsection{Como interpretar um grupo}
+
+Um grupo merece maior atenção quando combina:
+
+\begin{itemize}
+    \item objetos semanticamente semelhantes;
+    \item proximidade temporal;
+    \item valores individuais próximos de limites relevantes;
+    \item valor total agregado significativo;
+    \item repetição do mesmo credor ou unidade;
+    \item ausência aparente de justificativa contextual.
+\end{itemize}
+
+\begin{warningbox}
+Nenhum desses fatores, isoladamente, comprova fracionamento. O auditor deve confrontar os dados com contratos, processos, justificativas, planejamento das compras e legislação aplicável.
+\end{warningbox}
+
+% =========================================================
+\section{Painel Geográfico de Indícios}
+% =========================================================
+
+\subsection{Finalidade}
+
+O Painel Geográfico de Indícios apresenta uma visão territorial dos resultados
+do módulo de Fracionamentos. Ele permite comparar os municípios do Estado do
+Rio de Janeiro, avaliar a cobertura dos dados e partir de um indicador agregado
+até os grupos de empenhos que explicam o resultado.
+
+O painel usa um mapa coroplético: cada município é preenchido com uma cor de
+acordo com o valor da métrica selecionada. Tons mais intensos representam
+valores maiores dentro da escala exibida. Como os dados são agregados por
+município, a visualização não é um mapa de calor de pontos e a área física do
+município não aumenta seu peso no indicador.
+
+\begin{warningbox}
+Uma cor mais intensa indica apenas um valor maior para a métrica escolhida. Ela
+não classifica o município como irregular, não mede gravidade jurídica e não
+representa estimativa automática de dano ao erário.
+\end{warningbox}
+
+\subsection{Acesso e abrangência}
+
+O painel pode ser aberto pelo atalho \textbf{Indicadores geográficos} na
+navegação principal. O acesso requer a mesma permissão de leitura utilizada no
+módulo de Fracionamentos.
+
+A visualização utiliza a Malha Municipal Digital 2025 do IBGE e contempla os 92
+municípios fluminenses. A identificação territorial é feita pelo código IBGE de
+sete dígitos. A disponibilidade de anos acompanha os resultados de
+fracionamento processados no ambiente.
+
+A Figura~\ref{fig:painel-geografico} apresenta a organização do painel: filtros
+na parte superior, cartões de resumo, mapa coroplético e ranking municipal. Use o
+mapa e o ranking em conjunto para selecionar o município que será detalhado.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/painel_geografico.png}{Painel geográfico com filtros, cartões de resumo, mapa coroplético e ranking de municípios.}
+\caption{Visão geral do Painel Geográfico de Indícios.}
+\label{fig:painel-geografico}
+\end{figure}
+
+
+\subsection{Filtros e parâmetros}
+
+Na parte superior da tela, o usuário pode definir:
+
+\begin{itemize}
+    \item \textbf{ano}: exercício a ser analisado;
+    \item \textbf{métrica}: indicador usado para colorir e ordenar os municípios;
+    \item \textbf{ID do jurisdicionado}: identificador exato da unidade desejada;
+    \item \textbf{elemento da despesa}: descrição exata do elemento;
+    \item \textbf{fornecedor/credor}: parte do nome do credor;
+    \item \textbf{data inicial e data final}: intervalo contido no ano selecionado.
+\end{itemize}
+
+Após preencher os campos, clique em \textbf{Aplicar filtros}. O botão
+\textbf{Limpar} restaura a consulta sem os filtros opcionais. Ao mudar o ano, o
+painel limpa as datas previamente informadas para evitar um intervalo
+incompatível com o novo exercício.
+
+Os cartões de resumo mostram a quantidade de municípios com indícios, o total
+de grupos e o valor associado aos empenhos dos grupos no recorte atual.
+
+\subsection{Métricas disponíveis}
+
+\begin{longtable}{p{0.31\textwidth}p{0.59\textwidth}}
+\toprule
+\textbf{Métrica} & \textbf{Interpretação} \\
+\midrule
+Grupos com indícios &
+Quantidade de grupos distintos de possível fracionamento no município. \\
+\addlinespace
+Empenhos associados a indícios &
+Quantidade de empenhos distintos que pertencem aos grupos identificados. \\
+\addlinespace
+Valor associado a indícios &
+Soma dos valores dos empenhos pertencentes aos grupos. Não corresponde a dano
+calculado. \\
+\addlinespace
+Grupos por mil empenhos elegíveis &
+Quantidade de grupos para cada mil empenhos que atendem aos critérios da
+análise. Favorece comparações entre municípios com volumes diferentes. \\
+\addlinespace
+Percentual do valor elegível associado &
+Parcela do valor total elegível que está vinculada aos grupos identificados. \\
+\addlinespace
+Empenhos elegíveis analisados &
+Quantidade de empenhos que compõe a cobertura da análise após a aplicação dos
+critérios pertinentes. \\
+\addlinespace
+Percentual excluído por natureza &
+Proporção dos empenhos abaixo do limiar que foi retirada pela política de
+filtragem da natureza da despesa. \\
+\bottomrule
+\end{longtable}
+
+As métricas normalizadas, como grupos por mil empenhos e percentual do valor
+associado, ajudam a reduzir a influência do porte do município. Sempre verifique
+o numerador, o denominador e a suficiência da amostra antes de comparar dois
+locais.
+
+\subsection{Leitura do mapa e do ranking}
+
+Posicione o cursor sobre um município para consultar o valor da métrica, seu
+numerador e denominador, a situação dos dados e a data de processamento. Clique
+no município para abrir seu detalhamento. A seleção também pode ser feita pelo
+ranking, que permanece sincronizado com o mapa.
+
+A escala de cores é fixa entre os anos disponíveis para cada métrica. Assim,
+uma mesma tonalidade conserva o mesmo significado quando o usuário troca o
+exercício. Valores acima do limite superior continuam contabilizados, mas usam
+a cor máxima; quando isso ocorre, a interface informa quantos municípios estão
+saturados. Os limites da escala servem à comparação visual e não constituem
+faixas aprovadas de risco ou severidade.
+
+O botão \textbf{CSV}, localizado no ranking, exporta o recorte atual com o
+código IBGE, o município, a métrica, os totais de grupos e empenhos, os valores
+de cobertura e a situação de cada município.
+
+\subsection{Situação dos dados}
+
+O rótulo apresentado no mapa e no ranking deve ser considerado junto com a
+métrica:
+
+\begin{description}
+    \item[Com indícios] Existem grupos identificados no recorte selecionado.
+    \item[Analisado sem indícios] Há dados analisáveis, mas nenhum grupo foi identificado no recorte.
+    \item[Amostra insuficiente] Há dados, porém o volume elegível está abaixo do mínimo configurado para comparação segura.
+    \item[Sem dados] Não há registros disponíveis para o município no recorte.
+    \item[Cobertura indisponível] Os resultados absolutos podem ser exibidos, mas não foi possível obter o denominador necessário às métricas normalizadas.
+\end{description}
+
+\begin{tipbox}
+``Sem dados'' e ``analisado sem indícios'' têm significados diferentes. O
+primeiro não permite avaliar o município; o segundo informa que o recorte foi
+analisado e não produziu grupos segundo os parâmetros vigentes.
+\end{tipbox}
+
+\subsection{Detalhamento do município}
+
+Depois de selecionar um município, o painel apresenta:
+
+\begin{itemize}
+    \item código IBGE e situação dos dados;
+    \item quantidades de grupos, empenhos associados, empenhos recebidos e elegíveis;
+    \item valor associado aos grupos;
+    \item comparação com o último ano anterior que possua dados;
+    \item série anual da métrica selecionada;
+    \item grupos prioritários que explicam o resultado municipal.
+\end{itemize}
+
+A comparação anual mostra a variação absoluta e, quando calculável, a variação
+percentual. A série histórica utiliza anos completos, ainda que o mapa esteja
+filtrado por um intervalo de datas. Os filtros de jurisdicionado, elemento da
+despesa e credor permanecem aplicados à série.
+
+Cada cartão de grupo informa o elemento da despesa, a quantidade de empenhos, o
+valor agregado, o jurisdicionado e os credores encontrados. Clique em
+\textbf{Abrir grupo} para seguir ao detalhamento de Fracionamentos, preservando
+o município, o ano, o jurisdicionado e o identificador do grupo.
+
+\subsection{Fluxo recomendado de análise}
+
+\begin{enumerate}
+    \item Selecione o ano e comece por uma métrica absoluta para reconhecer o volume geral.
+    \item Compare o resultado com uma métrica normalizada e confira a cobertura.
+    \item Aplique filtros relacionados à hipótese de auditoria.
+    \item Selecione um município no mapa ou no ranking.
+    \item Examine a situação dos dados, a evolução anual e os grupos prioritários.
+    \item Abra os grupos relevantes e valide os empenhos e documentos no módulo de Fracionamentos.
+    \item Exporte o ranking em CSV quando precisar registrar ou tratar o recorte fora do painel, observadas as regras institucionais.
+\end{enumerate}
+
+\subsection{Limitações de interpretação}
+
+Municípios com estruturas administrativas, volumes de compras e qualidade de
+registro diferentes não devem ser comparados apenas pelos números absolutos.
+Uma variação entre anos pode refletir mudança de cobertura, de filtros, de
+qualidade cadastral ou de processamento. A proximidade espacial entre
+municípios também não demonstra relação causal nem coordenação entre seus
+gastos.
+
+As informações geográficas agregam resultados analíticos já produzidos pelo
+módulo de Fracionamentos. Portanto, estão sujeitas às mesmas limitações dos
+dados de origem, dos históricos dos empenhos, dos parâmetros de agrupamento e
+da política de filtragem por natureza da despesa.
+
+% =========================================================
+\section{Módulo de Sobrepreço}
+% =========================================================
+
+\subsection{Finalidade}
+
+O módulo de Sobrepreço permite comparar valores de empenhos semanticamente semelhantes e destacar registros estatisticamente afastados do padrão de referência.
+
+O sistema constrói o grupo de referência a partir da proximidade semântica dos
+históricos, calcula estatísticas descritivas e sinaliza registros que se afastam
+do comportamento observado. Quando habilitado, um filtro inteligente baseado
+em modelo de linguagem pode refinar a compatibilidade dos itens antes da
+comparação estatística, reduzindo ocorrências associadas apenas por semelhança
+textual superficial.
+
+\subsection{Preparação da análise}
+
+O usuário deve informar:
+
+\begin{itemize}
+    \item ano, entre 2018 e 2021;
+    \item descrição textual do objeto procurado no histórico.
+\end{itemize}
+
+Depois de preencher a descrição, clique em \textbf{Executar análise}. A
+quantidade de vizinhos e o limiar semântico não são configuráveis pela
+interface desta versão.
+
+A Figura~\ref{fig:sobre-config} mostra os dois campos disponíveis e o resumo da
+seleção atual. Confirme o ano e a descrição antes de executar a análise.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/analise_sobrepreco_filtros.png}{Tela de preparação da análise com os campos de ano e descrição.}
+\caption{Preparação da análise de sobrepreço.}
+\label{fig:sobre-config}
+\end{figure}
+
+
+\begin{tipbox}
+Utilize descrições específicas. Consultas genéricas podem reunir itens muito diferentes e comprometer a comparação estatística.
+\end{tipbox}
+
+\subsection{Grupo de referência}
+
+O sistema recupera empenhos semanticamente próximos e constrói um grupo de referência.
+
+A qualidade da análise depende de:
+
+\begin{itemize}
+    \item coerência semântica do grupo;
+    \item quantidade de registros;
+    \item qualidade das descrições;
+    \item comparabilidade dos valores;
+    \item contexto do objeto.
+\end{itemize}
+
+\subsection{Resumo estatístico}
+
+O sistema pode apresentar:
+
+\begin{itemize}
+    \item quantidade de empenhos;
+    \item média;
+    \item mediana;
+    \item primeiro quartil;
+    \item terceiro quartil;
+    \item limiar superior calculado pelo intervalo interquartil.
+\end{itemize}
+
+A Figura~\ref{fig:sobre-resumo} reúne essas estatísticas. Compare quantidade,
+média, mediana e quartis antes de interpretar o limiar. A tela informa se a
+amostra é suficiente para sinalização e apresenta as quantidades mínima,
+válida e de valores distintos, além do multiplicador IQR utilizado.
+
+Por padrão, a sinalização exige ao menos 20 valores válidos, quatro valores
+distintos e intervalo interquartil maior que zero. Se alguma condição não for
+atendida, a análise aparece como inconclusiva. As estatísticas descritivas
+continuam disponíveis, mas o limiar é apresentado como não aplicável e nenhum
+empenho é classificado como acima ou dentro do padrão.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/sobrepreco_resumo.png}{Cartões com quantidade analisada, média, mediana, quartis e limiar interquartil.}
+\caption{Resumo estatístico da análise.}
+\label{fig:sobre-resumo}
+\end{figure}
+
+
+\subsection{Tabela de resultados}
+
+A tabela apresenta os empenhos utilizados na análise, incluindo:
+
+\begin{itemize}
+    \item identificador;
+    \item ente;
+    \item elemento da despesa;
+    \item histórico;
+    \item data;
+    \item valor;
+    \item similaridade;
+    \item sinalização estatística.
+\end{itemize}
+
+A sinalização visual diferencia registros acima do limiar estatístico daqueles
+contidos no intervalo esperado do grupo somente quando a amostra é suficiente.
+Nas análises inconclusivas, a coluna exibe um traço e não atribui classificação.
+Quando habilitada, essa classificação é uma triagem quantitativa: um alerta
+exige análise das especificações, quantidades, condições de fornecimento e
+demais fatores que possam justificar a diferença de valor.
+
+Os cabeçalhos da tabela permitem ordenar os registros. O campo localizado acima
+da tabela filtra localmente a lista por identificador, ente, elemento ou texto
+do histórico. Clique no identificador do empenho para consultar seus dados
+completos no modal de detalhe.
+
+Quando o filtro por modelo de linguagem estiver disponível, a tela informa o
+modelo utilizado, quantos candidatos foram avaliados e quantos foram mantidos.
+O usuário pode alternar entre \textbf{Filtrados por LLM} e
+\textbf{Lista completa}. Se o filtro falhar, a interface apresenta o aviso e
+mantém os candidatos recuperados pela busca semântica.
+
+A Figura~\ref{fig:sobre-tabela} mostra a sinalização na última coluna e os
+controles de ordenação e filtro. Quando aplicável, a marca visual indica apenas
+que o valor ficou acima do limiar calculado para a lista em exibição.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/sobrepreco_tabela.png}{Tabela de empenhos semanticamente semelhantes, com ordenação, filtro textual e sinalização estatística.}
+\caption{Tabela de resultados da análise de sobrepreço.}
+\label{fig:sobre-tabela}
+\end{figure}
+
+
+\subsection{Boxplot}
+
+O boxplot permite visualizar:
+
+\begin{itemize}
+    \item mediana;
+    \item quartis;
+    \item dispersão;
+    \item valores extremos;
+    \item posição relativa de cada empenho.
+\end{itemize}
+
+Além do boxplot, a tela apresenta um gráfico de dispersão dos valores ao longo
+do tempo e um gráfico de barras com o valor total por elemento da despesa. A
+linha do limiar interquartil aparece como referência somente quando a política
+de suficiência habilita a sinalização.
+
+Na Figura~\ref{fig:sobre-boxplot}, a caixa representa o intervalo entre o
+primeiro e o terceiro quartis, e a linha central representa a mediana. Pontos
+afastados devem ser investigados no contexto do objeto e da contratação.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/sobrepreco_boxplot.png}{Boxplot dos valores do grupo de referência, com quartis, mediana e pontos extremos.}
+\caption{Boxplot da distribuição dos valores.}
+\label{fig:sobre-boxplot}
+\end{figure}
+
+
+\subsection{Interpretação}
+
+Um valor acima do limiar estatístico é um sinal de atenção. Antes de qualquer conclusão, devem ser verificados:
+
+\begin{itemize}
+    \item unidade de medida;
+    \item quantidade adquirida;
+    \item especificações técnicas;
+    \item qualidade e marca;
+    \item condições de entrega;
+    \item localização;
+    \item data da compra;
+    \item inflação ou variações de mercado;
+    \item composição do valor;
+    \item existência de serviços acessórios.
+\end{itemize}
+
+% =========================================================
+\section{Consistência Descritiva}
+% =========================================================
+
+\subsection{Finalidade}
+
+O módulo de Consistência Descritiva mede a variação semântica dos
+históricos usados por um ente ou jurisdicionado ao registrar empenhos para o
+mesmo fornecedor, identificado pelo CNPJ raiz. A medida caracteriza a forma de
+registro da unidade administrativa; ela não avalia nem atribui comportamento ao
+fornecedor.
+
+A finalidade é apoiar análises sobre:
+
+\begin{itemize}
+    \item padronização;
+    \item qualidade do registro;
+    \item comparabilidade;
+    \item governança da informação;
+    \item confiabilidade dos textos utilizados em análises posteriores.
+\end{itemize}
+
+\subsection{Configuração}
+
+O usuário configura:
+
+\begin{itemize}
+    \item \textbf{agrupar por}: ente (município) ou jurisdicionado;
+    \item \textbf{mínimo de empenhos}: menor grupo aceito, com valor mínimo 2;
+    \item \textbf{máximo de empenhos}: maior grupo incluído no cálculo;
+    \item \textbf{limite de grupos}: quantidade máxima devolvida na consulta;
+    \item \textbf{deslocamento}: quantidade inicial de grupos ignorada para
+    paginação.
+\end{itemize}
+
+Cada grupo resulta da combinação entre a dimensão institucional escolhida e um
+CNPJ raiz. A interface não oferece filtros diretos por fornecedor ou ano nesta
+versão.
+
+A Figura~\ref{fig:cons-config} mostra os campos de agrupamento, tamanhos mínimo e
+máximo, limite e deslocamento. Os ícones de ajuda ao lado dos rótulos explicam
+o efeito de cada parâmetro.
+
+\begin{figure}[H]
+\centering
+\safeimage{figuras/consistencia_filtros.png}{Tela de configuração da consistência descritiva com agrupamento, limites de tamanho e paginação.}
+\caption{Configuração da análise de consistência descritiva.}
+\label{fig:cons-config}
+\end{figure}
+
+\subsection{Resultado}
+
+A tabela apresenta o ente ou jurisdicionado, o CNPJ raiz, a quantidade de
+empenhos, o escore de variabilidade, a data média e o valor total. Clique nos
+cabeçalhos para ordenar os resultados. Valores maiores de variabilidade indicam
+históricos mais heterogêneos dentro do grupo.
+
+O botão \textbf{Ver empenhos} abre uma janela com os registros que formam o
+grupo. Nessa janela é possível:
+
+\begin{itemize}
+    \item pesquisar, na página carregada, por identificador, credor ou histórico;
+    \item ordenar as colunas disponíveis;
+    \item consultar data, jurisdicionado, credor, elemento, valor e histórico;
+    \item navegar pelas páginas de 50 empenhos com os botões \textbf{Anterior}
+    e \textbf{Próximo}.
+\end{itemize}
+
+\begin{warningbox}
+Variabilidade alta não implica irregularidade. Ela pode indicar necessidade de revisar práticas de redação, padronização ou governança dos dados.
+\end{warningbox}
+
+% =========================================================
+\section{Projeção 3D de Empenhos}
+% =========================================================
+
+\subsection{Finalidade e acesso}
+
+A Projeção 3D permite explorar visualmente a proximidade entre representações
+reduzidas dos históricos. Na revisão de referência, o recurso exige a permissão
+de consulta, mas não possui atalho na tela inicial. Seu acesso ocorre pela rota
+\texttt{/nemesis/visualizer} do ambiente implantado.
+
+\subsection{Como utilizar}
+
+\begin{enumerate}
+    \item Selecione o município.
+    \item Selecione o jurisdicionado habilitado pelo primeiro campo.
+    \item Clique em \textbf{Iniciar projeção}.
+    \item Gire, aproxime ou afaste a cena com os controles do mouse.
+    \item Selecione um elemento da despesa na visualização ou pela busca para
+    examinar os empenhos relacionados.
+    \item Use \textbf{Escolher outro foco} para retornar à seleção inicial.
+\end{enumerate}
+
+No primeiro nível, cada ponto representa a posição média de um elemento da
+despesa no espaço reduzido. Ao aprofundar um elemento, os pontos passam a
+representar empenhos individuais e podem mostrar histórico, credor, data e
+valor.
+
+\begin{warningbox}
+As três coordenadas são uma projeção para exploração visual. Distância aparente,
+cor ou formação de um agrupamento na cena não constituem, isoladamente, medida
+de risco ou prova de irregularidade.
+\end{warningbox}
+
+% =========================================================
+\section{Quando Utilizar Cada Módulo}
+% =========================================================
+
+\begin{longtable}{p{0.22\textwidth}p{0.35\textwidth}p{0.34\textwidth}}
+\toprule
+\textbf{Módulo} & \textbf{Quando utilizar} & \textbf{Resultado esperado} \\
+\midrule
+Consulta semântica &
+Quando há uma hipótese, objeto ou descrição e se deseja localizar registros relacionados. &
+Lista ordenada de empenhos semanticamente semelhantes. \\
+\addlinespace
+Fracionamentos &
+Quando se deseja examinar possível subdivisão de despesas em determinado ente, unidade e período. &
+Grupos de empenhos semanticamente e temporalmente relacionados. \\
+\addlinespace
+Indicadores geográficos &
+Quando se deseja comparar territorialmente os resultados de fracionamento,
+avaliar cobertura e priorizar municípios para aprofundamento. &
+Mapa coroplético, ranking municipal, série anual e acesso aos grupos que
+explicam cada resultado. \\
+\addlinespace
+Sobrepreço &
+Quando se deseja comparar valores de itens semanticamente equivalentes. &
+Grupo de referência, estatísticas e sinalização de valores atípicos. \\
+\addlinespace
+Consistência descritiva &
+Quando se deseja avaliar padronização e qualidade dos textos administrativos. &
+Ranking de grupos por variabilidade semântica e acesso aos empenhos avaliados. \\
+\addlinespace
+Projeção 3D &
+Quando se deseja explorar espacialmente elementos da despesa e empenhos de um
+jurisdicionado. &
+Cena tridimensional interativa baseada em embeddings reduzidos. \\
+\bottomrule
+\end{longtable}
+
+Um fluxo possível é:
+
+\begin{enumerate}
+    \item iniciar pelo painel geográfico quando a hipótese envolver comparação territorial e priorização de municípios;
+    \item abrir os grupos municipais relevantes no módulo de Fracionamentos;
+    \item utilizar a consulta semântica para ampliar a exploração de objetos ou padrões específicos;
+    \item usar a projeção 3D, quando o acesso direto ao recurso estiver
+    habilitado, como apoio exploratório complementar;
+    \item utilizar a análise de sobrepreço para comparação de valores;
+    \item examinar consistência descritiva quando a qualidade textual afetar a análise.
+\end{enumerate}
+
+% =========================================================
+\section{Boas Práticas de Uso}
+% =========================================================
+
+\begin{itemize}
+    \item Defina claramente a hipótese de análise.
+    \item Utilize filtros administrativos antes de ampliar a busca.
+    \item Prefira descrições específicas.
+    \item Examine o histórico completo dos registros.
+    \item Registre os parâmetros usados.
+    \item Confira cobertura e suficiência da amostra antes de comparar municípios.
+    \item Combine métricas absolutas e normalizadas nas análises territoriais.
+    \item Salve ou exporte evidências relevantes, quando permitido.
+    \item Não trate similaridade como equivalência absoluta.
+    \item Não trate um outlier como prova de sobrepreço.
+    \item Confronte os resultados com documentação oficial.
+    \item Observe regras de confidencialidade e proteção de dados.
+\end{itemize}
+
+% =========================================================
+\section{Limitações Metodológicas}
+% =========================================================
+
+Os resultados dependem da qualidade dos dados e dos modelos utilizados.
+
+Entre as limitações estão:
+
+\begin{itemize}
+    \item erros ou omissões nos históricos;
+    \item descrições genéricas;
+    \item abreviações ambíguas;
+    \item diferenças legítimas entre objetos semelhantes;
+    \item falsos positivos;
+    \item falsos negativos;
+    \item mudanças no vocabulário administrativo;
+    \item desatualização da base;
+    \item variações de mercado;
+    \item necessidade de calibrar parâmetros.
+\end{itemize}
+
+A análise automatizada deve sempre ser complementada por:
+
+\begin{itemize}
+    \item exame documental;
+    \item consulta a contratos;
+    \item termos de referência;
+    \item notas fiscais;
+    \item justificativas;
+    \item legislação;
+    \item conhecimento do domínio.
+\end{itemize}
+
+% =========================================================
+\section{Segurança, Privacidade e Responsabilidade}
+% =========================================================
+
+O usuário deve:
+
+\begin{itemize}
+    \item utilizar apenas credenciais próprias;
+    \item acessar somente dados autorizados;
+    \item não divulgar informações restritas;
+    \item respeitar a LGPD e as normas institucionais;
+    \item evitar copiar dados para ambientes não autorizados;
+    \item comunicar incidentes;
+    \item registrar o uso dos resultados em processos formais, quando aplicável.
+\end{itemize}
+
+% =========================================================
+\section{Solução de Problemas}
+% =========================================================
+
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.29\textwidth}>{\RaggedRight\arraybackslash}p{0.61\textwidth}}
+\toprule
+\textbf{Situação} & \textbf{Ação recomendada} \\
+\midrule
+Não consigo acessar o sistema &
+Verifique endereço, conexão, VPN e credenciais. Confirme se o ambiente está disponível. \\
+\addlinespace
+A tela informa que não tenho permissão &
+Retorne à tela inicial e use um módulo liberado para seu perfil. Se o acesso
+for necessário, solicite ao administrador a revisão dos papéis atribuídos. \\
+\addlinespace
+A busca não retorna resultados &
+Reduza os filtros estruturados, confira as seleções de município e
+jurisdicionado e tente outra descrição do histórico. \\
+\addlinespace
+Os resultados parecem muito genéricos &
+Use uma descrição mais específica e combine-a com elemento da despesa, credor
+ou recorte institucional. \\
+\addlinespace
+O módulo demora a responder &
+Reduza o escopo da consulta e informe a equipe técnica se a lentidão persistir. \\
+\addlinespace
+Um grupo parece incoerente &
+Examine os históricos e registre o caso para revisão dos parâmetros ou do modelo. \\
+\addlinespace
+O mapa não exibe valor para um município &
+Confira o rótulo de situação. O município pode estar sem dados, com cobertura
+indisponível ou sem denominador para a métrica normalizada escolhida. \\
+\addlinespace
+Os filtros geográficos não produzem o resultado esperado &
+Verifique se as datas pertencem ao ano selecionado. Informe o ID exato do
+jurisdicionado e a descrição exata do elemento da despesa; para o credor, pode
+ser usada parte do nome. \\
+\addlinespace
+Dois anos têm cores muito semelhantes &
+Consulte os valores no mapa, no ranking e na série anual. A escala fixa mantém
+as cores comparáveis entre anos e valores acima do limite usam a cor máxima. \\
+\addlinespace
+Valor sinalizado parece legítimo &
+Documente a justificativa e descarte ou reclassifique o alerta conforme o procedimento institucional. \\
+\addlinespace
+O filtro LLM de sobrepreço não foi aplicado &
+Consulte o aviso exibido e utilize a lista completa recuperada pela busca
+semântica. Informe a equipe técnica se a falha persistir. \\
+\addlinespace
+A projeção 3D não aparece na tela inicial &
+Na revisão de referência, ela não possui atalho. Confirme com a equipe se a
+rota direta está habilitada e se o perfil possui permissão de consulta. \\
+\bottomrule
+\end{longtable}
+
+% =========================================================
+\section{Glossário}
+% =========================================================
+
+\begin{description}
+    \item[Embedding] Representação numérica de um texto em espaço vetorial.
+    \item[Similaridade semântica] Medida da proximidade de significado entre textos.
+    \item[Cluster] Grupo de registros relacionados segundo critérios analíticos.
+    \item[Fracionamento] Subdivisão potencialmente indevida de despesas ou contratações.
+    \item[Outlier] Valor significativamente afastado do padrão observado.
+    \item[IQR] Intervalo interquartil, medida estatística de dispersão.
+    \item[pgvector] Extensão do PostgreSQL para armazenamento e consulta de vetores.
+    \item[Histórico] Campo textual da nota de empenho que descreve a despesa.
+    \item[Jurisdicionado] Órgão ou entidade submetido à fiscalização do tribunal de contas.
+    \item[Mapa coroplético] Mapa no qual cada área geográfica recebe uma cor segundo o valor de uma métrica agregada.
+    \item[Métrica normalizada] Indicador expresso em relação a um denominador, usado para comparar unidades com volumes diferentes.
+    \item[Cobertura] Quantidade de registros elegíveis efetivamente considerada na análise.
+    \item[CNPJ raiz] Oito primeiros dígitos do CNPJ, usados para reunir
+    estabelecimentos vinculados à mesma raiz empresarial.
+    \item[Permissão] Autorização associada ao perfil que controla a exibição e
+    o acesso a um módulo.
+    \item[Projeção 3D] Representação visual em três coordenadas derivadas de
+    embeddings reduzidos, destinada à exploração de proximidade.
+    \item[Supervisão humana] Revisão e decisão realizadas por profissional responsável.
+\end{description}
+
+% =========================================================
+\section{Controle de Versões}
+% =========================================================
+
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{0.15\textwidth}>{\RaggedRight\arraybackslash}p{0.18\textwidth}>{\RaggedRight\arraybackslash}p{0.57\textwidth}}
+\toprule
+\textbf{Versão} & \textbf{Data} & \textbf{Descrição} \\
+\midrule
+1.0 & Setembro de 2026 & Revisão integral dos fluxos de uso conforme a revisão
+\texttt{8fb0e0c}; inclusão de administração, sessão, permissões, projeção 3D
+e detalhamento dos módulos analíticos. \\
+\addlinespace
+0.3 & 2026 & Inclusão do Painel Geográfico de Indícios, suas métricas, filtros, fluxo de análise e limitações. \\
+\addlinespace
+0.2 & 2026 & Versão unificada a partir das duas propostas do manual do usuário. \\
+\bottomrule
+\end{longtable}
+
+% =========================================================
+\section{Considerações Finais}
+% =========================================================
+
+O NEMESIS foi concebido para ampliar a capacidade de análise de grandes volumes de dados orçamentários, sem retirar do auditor o controle sobre o processo.
+
+A plataforma deve ser utilizada como apoio à triagem, exploração, priorização e formação de hipóteses. Seu valor está na capacidade de tornar visíveis relações semânticas, temporais e financeiras que dificilmente seriam percebidas por análise exclusivamente manual.
+
+O uso responsável exige compreensão das limitações, validação humana, registro dos parâmetros e confronto com evidências documentais.
+
+\subsection*{Advertência jurídico-institucional}
+
+As análises do NEMESIS têm natureza auxiliar e indiciária e não se confundem
+com juízo conclusivo sobre a regularidade dos atos administrativos. A valoração
+dos padrões encontrados depende do contexto fático, normativo e administrativo
+de cada contratação. Devem ser consideradas as justificativas formais, as
+características do objeto, as condições de mercado, as decisões administrativas
+motivadas e as consequências práticas de eventual encaminhamento.
+
+\subsection*{Advertência técnico-analítica}
+
+Similaridade vetorial, agrupamento semântico e identificação de valores atípicos
+são técnicas apropriadas para triagem exploratória em grandes bases, mas não
+capturam isoladamente todas as nuances de uma contratação. Diferenças técnicas,
+variações legítimas de preços, assimetrias de mercado, descrições incompletas e
+ambiguidades dos históricos podem afetar os resultados. Todo alerta deve ser
+validado por análise documental e confrontado com contratos, notas fiscais,
+termos de referência e demais elementos do processo administrativo.
+
+\end{document}

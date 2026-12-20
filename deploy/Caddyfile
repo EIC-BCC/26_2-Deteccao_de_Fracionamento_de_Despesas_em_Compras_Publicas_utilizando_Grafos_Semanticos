@@ -1,0 +1,53 @@
+{
+  # Ajuste email para Let's Encrypt se quiser HTTPS automático
+  # email you@example.com
+}
+
+:80 {
+  header {
+    Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdn.redoc.ly; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' https://fastapi.tiangolo.com data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+    X-Content-Type-Options "nosniff"
+    Referrer-Policy "strict-origin-when-cross-origin"
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    X-Frame-Options "DENY"
+  }
+
+  # Healthcheck simples
+  respond /health 200
+
+  # API em /nemesis/api → strip só /nemesis e repassa para backend com /api intacto
+  handle /nemesis/api/* {
+    uri strip_prefix /nemesis
+    reverse_proxy backend:8000
+  }
+
+  # Auth em /nemesis/auth → repassa para backend
+  handle /nemesis/auth/* {
+    uri strip_prefix /nemesis
+    reverse_proxy backend:8000
+  }
+
+  # Admin em /nemesis/admin → repassa para backend
+  handle /nemesis/admin/* {
+    uri strip_prefix /nemesis
+    reverse_proxy backend:8000
+  }
+
+  # Redireciona acessos diretos para /login -> /nemesis/login
+  @login path /login*
+  redir @login /nemesis{uri}
+
+  # Redireciona /nemesis (sem barra) para /nemesis/
+  @noslash path /nemesis
+  redir @noslash /nemesis/
+
+  # Frontend estático em /nemesis
+  handle_path /nemesis/* {
+    root * /usr/share/caddy/nemesis
+    try_files {path} /index.html
+    file_server
+  }
+
+  # Fallback opcional
+  respond "Not found" 404
+}

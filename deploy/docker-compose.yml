@@ -1,0 +1,72 @@
+services:
+  db:
+    image: ankane/pgvector:latest
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ../sql/01_init_extensions.sql:/docker-entrypoint-initdb.d/01_init_extensions.sql:ro
+      - ../sql/02_init_pg_trgm.sql:/docker-entrypoint-initdb.d/02_init_pg_trgm.sql:ro
+      - ../sql/auth_schema.sql:/docker-entrypoint-initdb.d/10_auth_schema.sql:ro
+      - ../sql/auth_security.sql:/docker-entrypoint-initdb.d/11_auth_security.sql:ro
+      - ../sql/usage_analytics.sql:/docker-entrypoint-initdb.d/12_usage_analytics.sql:ro
+      - ../sql/pipeline_runs.sql:/docker-entrypoint-initdb.d/20_pipeline_runs.sql:ro
+      - ../sql/variabilidade_cache.sql:/docker-entrypoint-initdb.d/21_variabilidade_cache.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    env_file: ./.env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      PIPELINE_RUNS_DIR: /app/data/pipeline/runs
+      ROOT_PATH: /nemesis
+    volumes:
+      - models_cache:/models
+      - ../backend/data:/app/data
+    depends_on:
+      db:
+        condition: service_healthy
+
+  usage-retention:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.backend
+    env_file: ./.env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+    command: ["python", "run_usage_retention.py"]
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.frontend
+      args:
+        REACT_APP_API_BASE_URL: ${REACT_APP_API_BASE_URL-http://localhost:8000}
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  db_data:
+  models_cache:
+  caddy_data:
+  caddy_config:
